@@ -51,13 +51,12 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
 .filtros select{height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font-size:16px;max-width:190px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px 24px}
-.p{display:flex;flex-direction:column}
-.foto{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:var(--rosa);cursor:zoom-in}
+.p{display:flex;flex-direction:column;cursor:pointer}
+.foto{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:var(--rosa);cursor:pointer}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .foto img.f{filter:blur(22px) saturate(.8);transform:scale(1.25);opacity:.75}
 .foto img.c{object-fit:contain}
 .des{position:absolute;top:12px;left:12px;background:var(--sol);font-weight:700;padding:3px 10px;border-radius:6px}
-.lupa{position:absolute;right:12px;bottom:12px;background:#fffffff0;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
 .tira{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
 .tira button{flex:none;width:52px;height:62px;border-radius:6px;overflow:hidden;border:2px solid transparent;background:var(--rosa)}
 .tira button[aria-pressed=true]{border-color:var(--vino)}
@@ -78,7 +77,6 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .tallas button{min-width:44px;height:44px;padding:0 12px;border:1px solid #bfaeb6;border-radius:8px;font-weight:600;font-size:15px}
 .tallas [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .tallas [disabled]{color:#a5979d;text-decoration:line-through;border-style:dashed;cursor:not-allowed}
-.p .btn{margin-top:auto;width:100%}
 .mas{display:flex;justify-content:center;padding:40px 0}
 .vacio{grid-column:1/-1;background:var(--rosa);border-radius:10px;padding:48px 20px;text-align:center}
 .info{background:var(--rosa);margin-top:48px;padding:44px 0}
@@ -222,11 +220,10 @@ const tallas=p=>{const s=est(p),c=col(p,s.c);return `<div class="tallas" role="g
 const precio=p=>`<div class="pre ${p.p<p.o?'of':''}">${p.p<p.o?`<s>${$m(p.o)}</s>`:''}${$m(p.p)}</div>`;
 const boton=p=>{const s=est(p),c=col(p,s.c),no=s.c&&(!c||!c.ok);return `<button class="btn" data-add ${no?'disabled':''}>${no?'Color no disponible':'Agregar al carrito'}</button>`};
 const grande=(p,x)=>{const a=esc(p.n+(x.c?', color '+x.c:''));return x.t==='M'?`<img ${at(x.f)} alt="${a}" loading="lazy">`:`<img class="f" ${at(x.f)} alt="" loading="lazy"><img class="c" ${at(x.f)} alt="${a}" loading="lazy">`};
-function tarjeta(p){const s=est(p),x=p.im[s.i]||{f:'',c:''},v={},pren=p.im.map((x,i)=>({x,i})).filter(o=>o.x.c&&!v[o.x.c]&&(v[o.x.c]=1));
-  return `<button class="foto" data-z aria-label="Ver todas las fotos de ${esc(p.n)}">${grande(p,x)}${p.p<p.o?`<span class="des">-${Math.round((1-p.p/p.o)*100)}%</span>`:''}<span class="lupa">Ver ${p.im.length} fotos</span></button>
-  ${pren.length>1?`<div class="tira" role="group" aria-label="Prendas por color">${pren.map(o=>`<button data-c="${esc(o.x.c)}" aria-pressed="${s.c===o.x.c}" aria-label="Ver en ${esc(o.x.c)}"><img ${at((p.im.find(y=>y.t==='P'&&y.c===o.x.c)||o.x).f)} alt="" loading="lazy"></button>`).join('')}</div>`:''}
-  <div class="tit"><h3>${esc(p.n)}<small>${esc(p.c)} · Clave ${esc(p.id)}</small></h3>${precio(p)}</div>
-  ${circulos(p)}${leyenda(p)}${tallas(p)}${boton(p)}`}
+/* Portada: solo foto (con el % si hay oferta), nombre, clave y precio. Todo lo demás se elige en el zoom. */
+function tarjeta(p){const k=$('#fColor').value,x=p.im[k?Math.max(0,fotoDe(p,k)):0]||{f:'',c:''};
+  return `<button class="foto" data-z aria-label="Ver fotos, colores y tallas de ${esc(p.n)}">${grande(p,x)}${p.p<p.o?`<span class="des">-${Math.round((1-p.p/p.o)*100)}%</span>`:''}</button>
+  <div class="tit"><h3>${esc(p.n)}<small>Clave ${esc(p.id)}</small></h3>${precio(p)}</div>`}
 
 /* ---------- catálogo ---------- */
 function filtra(){
@@ -265,15 +262,11 @@ function accion(e,p,re){const c=e.target.closest('[data-c]'),s=e.target.closest(
   if(s){est(p).s=s.dataset.s;est(p).e='';re();return 1}}
 $('#grid').onclick=e=>{
   if(e.target.id==='limpia'){cat='';$('#q').value='';['fTipo','fTalla','fColor','fPrecio'].forEach(i=>$('#'+i).value='');opciones();pinta();return}
-  const a=e.target.closest('.p');if(!a)return;const p=P(a.dataset.id),re=()=>repinta(a,p);
-  if(accion(e,p,re))return;
-  if(e.target.closest('[data-z]'))abreZoom(p);else if(e.target.closest('[data-add]'))agrega(p,1,re)};
-function repinta(a,p){const t=a.querySelector('.tira'),x=t&&t.scrollLeft,f=document.activeElement,k=f&&a.contains(f)&&['c','s'].map(n=>f.dataset[n]&&`${f.closest('.tira')?'.tira ':f.closest('.cols')?'.cols ':''}[data-${n}="${CSS.escape(f.dataset[n])}"]`).find(Boolean);
-  a.innerHTML=tarjeta(p);const n=a.querySelector('.tira');if(n)n.scrollLeft=x;if(k)a.querySelector(k)?.focus({preventScroll:true})}
+  const a=e.target.closest('.p');if(a)abreZoom(P(a.dataset.id))};
 
 /* ---------- zoom con todas las fotos ---------- */
 let z=null,zq=1;
-function abreZoom(p){z=p;zq=1;pintaZoom();$('#zoom').showModal();$('#zoom .in').scrollTop=0}
+function abreZoom(p){z=p;zq=1;est(p).e='';pintaZoom();$('#zoom').showModal();$('#zoom .in').scrollTop=0}
 function pintaZoom(){const p=z,s=est(p),x=p.im[s.i];$('#esc').classList.remove('on');
   const i=$('#zI');i.outerHTML=`<img id="zI" ${at(x.f)} alt="${esc(p.n+(x.c?', color '+x.c:''))}">`;
   $('#zP').textContent=(x.c||{D:'Detalle',V:'Otra vista',M:'Modelo'}[x.t]||'')+` · ${s.i+1} de ${p.im.length}`;
@@ -289,7 +282,6 @@ $('#esc').onpointermove=e=>{if($('#esc').classList.contains('on'))origen(e)};
 $('#fic').onclick=e=>{const q=e.target.closest('[data-q]');if(q){zq=Math.min(20,Math.max(1,zq+ +q.dataset.q));pintaZoom();return}
   if(accion(e,z,pintaZoom))return;if(e.target.closest('[data-add]'))agrega(z,zq,pintaZoom)};
 $('#zoom').onkeydown=e=>{if(e.key==='ArrowLeft')mueve(-1);if(e.key==='ArrowRight')mueve(1)};
-$('#zoom').onclose=()=>{const a=z&&[...document.querySelectorAll('.p')].find(x=>x.dataset.id===z.id);if(a)repinta(a,z)};
 
 /* ---------- carrito: cada color y talla es un renglón distinto ---------- */
 function agrega(p,q,re){const s=est(p),c=col(p,s.c);
