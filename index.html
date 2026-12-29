@@ -41,17 +41,11 @@ img{display:block;max-width:100%}
 .prueba{background:var(--sol);text-align:center;font-weight:600;font-size:14px;padding:7px 16px}
 header{position:sticky;top:0;z-index:9;background:var(--vino);color:#fff}
 header .w{display:flex;align-items:center;gap:20px;min-height:64px}
-.marca{display:flex;align-items:center;flex:none;min-height:48px}.logo{display:block;height:50px;width:auto}.pief{display:grid;gap:8px;font-weight:600}.pief .logo{height:58px}
+.marca{display:flex;align-items:center;flex:none;min-height:48px}.lema{color:#ffe9f1;font:500 17px/1.2 Figtree,sans-serif;padding-left:20px;border-left:1px solid #ffffff59;white-space:nowrap}.lema2{display:none}@media(max-width:1120px){.lema{display:none}}.logo{display:block;height:50px;width:auto}.pief{display:grid;gap:8px;font-weight:600}.pief .logo{height:58px}
 .busca{flex:1;max-width:460px;margin-left:auto}
 .busca input{width:100%;height:44px;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:0 14px;font-size:16px}
 .carro{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:#fff}
 .carro b{background:var(--sol);color:var(--ink);border-radius:20px;min-width:26px;text-align:center;padding:1px 7px;font-size:14px}
-.cats{display:grid;grid-template-columns:repeat(6,1fr);background:var(--vino)}
-.cats button{position:relative;aspect-ratio:3/4;overflow:hidden}
-.cats img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.cats button:hover img{transform:scale(1.04)}
-.cats span{position:absolute;inset:auto 0 0;background:var(--vino);color:#fff;font-weight:600;padding:9px 12px;text-align:left;display:flex;justify-content:space-between;gap:6px;font-size:15px}
-.cats [aria-pressed=true] span{background:var(--sol);color:var(--ink)}
 .promo{background:var(--sol);font:600 20px/1.3 var(--t);padding:12px 0}
 .cab{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;padding:36px 0 18px}
 .cab h1{font-size:clamp(28px,4vw,42px)}
@@ -193,7 +187,6 @@ html{scrollbar-gutter:stable}
 .lado{display:none}
 /* ===== COMPUTADORA: panel fijo a la izquierda ===== */
 @media(min-width:901px){
- .cats{display:none}
  .tienda{display:grid;grid-template-columns:256px minmax(0,1fr);gap:0 36px;align-items:start}
  .lado{display:block;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:26px 6px 20px 4px}
  .lado h2{font-size:19px;margin:0 0 8px}.lado h2~h2{margin-top:20px}
@@ -224,13 +217,11 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
 @media(max-width:900px){
  body{padding-bottom:62px}html{scroll-padding-top:66px;scrollbar-gutter:auto}
  header .w{min-height:58px;gap:12px}header .carro{display:none}.marca .logo{height:40px}.busca{max-width:none}.busca input{height:42px}
- .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cats button{flex:0 0 42%;scroll-snap-align:start}
  .hero{display:flex;flex-direction:column;height:auto}.dice{align-self:stretch;padding:18px 14px 4px}.dice h2{font-size:clamp(36px,10.6vw,58px)}.dice h2>span{display:block}.desde{font-size:.6em}
  .dice p{display:none}.acc{margin-top:12px;flex-wrap:nowrap}.acc .btn{min-height:48px;flex:1;min-width:0;padding:0 10px;font-size:16px}
  .perch{--h:178px;padding-bottom:18px;-webkit-mask:none;mask:none}.perch::before{top:30px;height:6px}.riel{padding-top:20px;animation-duration:60s}.cuelga{margin-right:18px}.cuelga svg{height:42px}.prenda{margin-right:12px}.prenda svg{width:32px;height:70px;margin-bottom:-55px}.prenda img{height:calc((var(--h) + 28px)*var(--k))}.eti{font-size:18px;padding:9px 10px 9px 22px;bottom:16px;right:-8px}.eti::before{left:8px}
  .sello{left:auto;right:12px;bottom:auto;top:14px;width:88px;height:88px;font-size:12px}.sello b{font-size:26px}.pausa{right:8px;bottom:8px}
  .venta ul{display:grid;grid-template-columns:1fr 1fr;font-size:14px;line-height:1.25;gap:10px 14px}
- .cats button{aspect-ratio:1}
  .cab{padding:22px 0 14px}.cab .filtros{display:none}
  .info .w{grid-template-columns:1fr}
  .abajo{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);height:62px}
@@ -250,6 +241,13 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
  .ent{display:none}
  .listo{grid-template-columns:1fr 1fr;gap:6px 8px;padding:10px 12px}.listo b,.listo span{font-size:15px}.listo span{text-align:right}.listo small{display:none}.listo .btn{padding:0 8px;font-size:15px}
 }
+@media(max-width:900px){.lema2{display:block;text-align:center;color:#ffe9f1;font:500 16px/1.2 Figtree,sans-serif;margin-top:16px}}
+/* celular: la portada llena justo la primera pantalla; el perchero toma el alto que sobra */
+@media(max-width:640px) and (orientation:portrait){
+ .porta{display:flex;flex-direction:column;min-height:calc(100svh - 120px)}.hero{flex:1}
+ .perch{flex:1;min-height:190px;padding-bottom:0}.riel{position:absolute;left:0;top:0}
+}
+@media(max-width:640px) and (max-height:650px) and (orientation:portrait){.lema2{display:none}.perch{min-height:168px}}
 @media(max-width:640px){
  .w{padding:0 14px}.grid{grid-template-columns:1fr;gap:28px}.campos{grid-template-columns:1fr}
  .foto{aspect-ratio:auto;height:clamp(280px,calc(100svh - 262px),133vw)}.tit{margin-bottom:10px}
@@ -267,20 +265,22 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
 <div class="prueba" id="prueba" hidden>Modo de prueba: los pedidos todavía no se guardan. Falta conectar la hoja de Google.</div>
 <header><div class="w">
   <a class="marca" href="#inicio" id="marca" aria-label="Kuelga, ir al inicio"><svg class="logo" viewBox="0 -4 745 213" aria-hidden="true"><path fill="#FFC53D"  d="M44 14h12a10 10 0 0 1 10 10v152a10 10 0 0 1-10 10h-12a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z"/><path fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M172 32L104 92Q95 100 104 108L172 168"/><path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M98 100C78 100 84 132 52 132C30 132 16 118 16 100C16 86 25 76 37 73"/><path fill="#FFC53D"  d="M159 100a19 19 0 1 0 38 0a19 19 0 1 0 -38 0z"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M206.0 100.0L215.0 100.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M197.8 119.8L204.2 126.2"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M178.0 128.0L178.0 137.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M158.2 119.8L151.8 126.2"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M150.0 100.0L141.0 100.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M158.2 80.2L151.8 73.8"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M178.0 72.0L178.0 63.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M197.8 80.2L204.2 73.8"/><path fill="#fff"  d="M271.0 176.4Q259.0 176.4 250.4 171.4Q241.8 166.5 237.2 157.4Q232.8 148.3 232.8 136.3V88.0H267.1V131.4Q267.1 139.7 271.3 144.2Q275.5 148.7 283.1 148.7Q289.0 148.7 292.9 146.4Q296.8 144.2 298.8 139.8Q300.9 135.4 300.9 129.2L311.2 134.6Q309.4 148.2 303.5 157.6Q297.7 166.9 289.4 171.7Q281.1 176.4 271.0 176.4ZM306.6 174.0 300.9 138.4V88.0H335.2V143.7L341.1 174.0Z"/><path fill="#fff"  d="M399.3 176.6Q383.4 176.6 371.0 170.9Q358.5 165.2 351.3 154.8Q344.1 144.4 344.1 130.7Q344.1 117.2 351.1 107.0Q358.1 96.8 370.1 91.1Q382.2 85.5 397.2 85.5Q412.9 85.5 424.0 92.0Q435.1 98.5 441.1 110.6Q447.0 122.6 447.0 138.8H372.2V121.8H427.2L417.1 127.5Q416.4 121.1 413.9 116.8Q411.4 112.5 407.3 110.2Q403.2 108.0 397.5 108.0Q391.2 108.0 386.8 110.7Q382.4 113.4 380.0 118.2Q377.7 123.0 377.7 129.2Q377.7 136.8 381.1 142.1Q384.4 147.3 391.4 150.1Q398.2 152.8 408.4 152.8Q418.2 152.8 427.6 150.3Q436.9 147.8 444.8 142.8V162.9Q435.6 169.5 423.6 173.0Q411.6 176.6 399.3 176.6Z"/><path fill="#fff"  d="M455.2 58.5H489.5V174.0H455.2Z"/><path fill="#fff"  d="M575.2 152.2V137.8L576.4 133.9V111.3L575.2 108.2V88.0H609.7V151.1Q609.7 166.8 602.2 178.1Q594.7 189.3 581.1 195.3Q567.6 201.3 549.1 201.3Q537.0 201.3 526.7 198.2Q516.4 195.2 506.1 189.0V163.7Q515.4 170.4 525.8 173.6Q536.2 176.8 546.9 176.8Q560.7 176.8 567.9 171.1Q575.2 165.4 575.2 152.2ZM539.8 164.1Q527.7 164.1 518.1 159.2Q508.6 154.3 503.1 145.5Q497.7 136.7 497.7 124.8Q497.7 113.0 503.1 104.1Q508.6 95.2 518.1 90.4Q527.7 85.5 539.8 85.5Q549.1 85.5 556.6 88.3Q564.1 91.0 570.0 95.7Q575.8 100.4 579.7 105.7Q583.6 111.0 585.6 116.2Q587.7 121.3 587.7 125.2Q587.7 130.5 584.5 137.2Q581.4 143.8 575.3 150.0Q569.2 156.2 560.3 160.1Q551.4 164.1 539.8 164.1ZM551.8 141.2Q559.9 141.2 566.1 137.0Q572.4 132.9 576.4 124.8Q572.2 116.6 566.0 112.5Q559.8 108.5 551.8 108.5Q545.8 108.5 541.4 110.4Q537.0 112.3 534.6 116.0Q532.2 119.7 532.2 124.8Q532.2 129.8 534.5 133.4Q536.8 137.1 541.2 139.1Q545.7 141.2 551.8 141.2Z"/><path fill="#fff"  d="M697.7 174.0 693.6 143.4 697.8 131.1 693.6 119.0 697.7 88.0H733.4L727.7 130.9L733.4 174.0ZM705.3 131.1Q703.5 144.8 697.4 155.0Q691.4 165.3 681.8 170.9Q672.3 176.6 660.0 176.6Q647.6 176.6 638.0 170.9Q628.4 165.2 623.0 154.9Q617.7 144.6 617.7 131.1Q617.7 117.3 623.0 107.0Q628.4 96.8 638.0 91.1Q647.6 85.5 660.0 85.5Q672.3 85.5 681.8 91.1Q691.4 96.6 697.5 106.9Q703.7 117.2 705.3 131.1ZM652.4 131.1Q652.4 136.8 654.7 141.2Q657.0 145.5 661.2 148.1Q665.4 150.6 670.8 150.6Q676.4 150.6 681.5 148.1Q686.6 145.5 690.5 141.2Q694.4 136.8 696.2 131.1Q694.4 125.4 690.5 121.0Q686.6 116.6 681.5 114.0Q676.4 111.5 670.8 111.5Q665.4 111.5 661.2 114.0Q657.0 116.6 654.7 121.0Q652.4 125.4 652.4 131.1Z"/></svg></a>
+  <span class="lema">Tu próximo favorito ya está colgado</span>
   <label class="busca"><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar chamarra, suéter, clave…" autocomplete="off"></label>
   <button class="carro" id="abrir">Carrito <b id="cuenta">0</b></button>
 </div></header>
 <main id="inicio">
+  <div class="porta">
   <section class="hero" id="hero" aria-label="Destacados">
     <div class="dice"><h2><span class="sr" id="hSr"></span><span aria-hidden="true">Estrena</span><span class="pal" id="hPal" aria-hidden="true"></span><span class="desde" id="hDes" aria-hidden="true"></span></h2>
-      <p id="hTxt"></p><div class="acc"><button class="btn sol" id="hIr"></button><button class="btn lin" id="hTodo">Ver todo</button></div></div>
+      <p id="hTxt"></p><div class="acc"><button class="btn sol" id="hIr"></button><button class="btn lin" id="hTodo">Ver todo</button></div><div class="lema2" aria-hidden="true">Tu próximo favorito ya está colgado</div></div>
     <div class="perch"><div class="riel" id="riel"></div></div>
     <button class="sello" id="sello" hidden></button>
     <button class="pausa" id="pausa" aria-label="Pausar animación"></button>
   </section>
   <div class="venta"><ul class="w" id="venta"></ul></div>
-  <nav class="cats" id="cats" aria-label="Categorías"></nav>
   <div class="promo" id="promo" hidden><div class="w"></div></div>
+  </div>
   <div class="w tienda">
     <aside class="lado" aria-label="Categorías y filtros"><h2>Categorías</h2><div id="lC"></div><h2>Filtros</h2><div id="lF"><button class="btn alt" id="lL" hidden>Limpiar filtros</button></div></aside>
     <div><div class="cab"><div><h1 id="titulo">Todo el catálogo</h1><p id="cuantos" role="status"></p></div>
@@ -381,7 +381,6 @@ function pinta(){
   const nf=['fTipo','fTalla','fColor','fPrecio'].filter(i=>$('#'+i).value).length;$('#nF').textContent=nf;$('#nF').hidden=!nf;$('#nFil').classList.toggle('on',nf>0);$('#nCat').classList.toggle('on',!!cat);$('#lL').hidden=!nf&&!$('#orden').value;fil.querySelectorAll('select').forEach(x=>x.classList.toggle('puesto',!!x.value));
   $('#lC').innerHTML=`<button data-k="" aria-pressed="${!cat}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>Todo<b>${C.prods.length}</b></button>`+C.cats.map(c=>`<button data-k="${esc(c)}" aria-pressed="${cat===c}">${PORT[c]?`<img ${at('img/portadas/'+PORT[c]+'.webp')} alt="">`:''}${esc(c)}<b>${C.prods.filter(p=>p.c===c).length}</b></button>`).join('');
   $('#hV').textContent=lista.length===1?'Ver 1 producto':`Ver ${lista.length} productos`;
-  document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
 }
 function opciones(){
   const u=a=>[...new Set(a)],pon=(s,t,a)=>{const v=$(s).value;$(s).innerHTML=`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join('');$(s).value=a.includes(v)?v:''},b=C.prods.filter(p=>!cat||p.c===cat);
@@ -391,7 +390,6 @@ function opciones(){
 }
 function monta(){
   const g=C.cfg;document.title=g.nombre==='Tienda de Ropa'?'Kuelga':g.nombre;
-  $('#cats').innerHTML=C.cats.map(c=>{const n=C.prods.filter(p=>p.c===c).length;return `<button data-cat="${esc(c)}" aria-pressed="false">${PORT[c]?`<img ${at('img/portadas/'+PORT[c]+'.webp')} alt="">`:''}<span>${esc(c)} <b>${n}</b></span></button>`}).join('');
   $('#promo').hidden=!C.promos.length;$('#promo .w').textContent=C.promos.map(p=>p.n+(p.fin?' hasta el '+new Date(p.fin+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'long'}):'')).join('  ·  ');
   $('#tZona').textContent='Entrega en '+lugares();
   $('#tEnvio').textContent=`Sin costo en estos puntos, en ${g.dMin} a ${g.dMax} días hábiles. Acordamos contigo el día y la hora.`;
@@ -401,7 +399,6 @@ function monta(){
   $('#fWa').innerHTML=g.wa?`<a href="https://wa.me/${esc(g.wa)}" target="_blank" rel="noopener">WhatsApp</a>`:'';
   opciones();pinta();revisaCarro();cuenta();portada();
 }
-$('#cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=cat===b.dataset.cat?'':b.dataset.cat;tope=24;opciones();pinta();$('.cab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 ['fTipo','fTalla','fColor','fPrecio','orden'].forEach(i=>$('#'+i).onchange=()=>{tope=24;pinta();if(!$('#hoja').open)subeLista()});
 function subeLista(){if($('.cab').getBoundingClientRect().top<0)$('.cab').scrollIntoView()}
 let tq;$('#q').oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{tope=24;pinta()},180)};
@@ -523,6 +520,9 @@ function prenda(){const x=hT[hI];if(!x)return;$('#hPal').innerHTML=[...x.n].map(
 const quieto=()=>hOff||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||$('#hero').classList.contains('alto')||$('.dice').matches(':hover,:focus-within');
 setInterval(()=>{if(!quieto()&&hT.length>1){hI=(hI+1)%hT.length;prenda()}},3200);
 let hVe=true;const frena=()=>$('#hero').classList.toggle('alto',hOff||!hVe||!!document.querySelector('dialog[open]'));
+/* En celular, las prendas crecen o se achican según el alto libre del perchero */
+const alto1=matchMedia('(max-width:640px) and (orientation:portrait)'),mide=()=>{const e=$('.perch');alto1.matches?$('#riel').style.setProperty('--h',Math.min(330,e.clientHeight-74)+'px'):$('#riel').style.removeProperty('--h')};
+new ResizeObserver(mide).observe($('.perch'));alto1.addEventListener('change',mide);mide();
 new IntersectionObserver(e=>{hVe=e[0].isIntersecting;frena()}).observe($('#hero'));
 document.querySelectorAll('dialog').forEach(d=>new MutationObserver(frena).observe(d,{attributes:true,attributeFilter:['open']}));
 const bPausa=()=>{$('#pausa').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${hOff?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`;$('#pausa').setAttribute('aria-label',hOff?'Reanudar animación':'Pausar animación')};bPausa();
