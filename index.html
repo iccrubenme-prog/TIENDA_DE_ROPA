@@ -57,6 +57,7 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .foto img.f{filter:blur(22px) saturate(.8);transform:scale(1.25);opacity:.75}
 .foto img.c{object-fit:contain}
 .des{position:absolute;top:12px;left:12px;background:var(--sol);font-weight:700;padding:3px 10px;border-radius:6px}
+.lupa{position:absolute;right:12px;bottom:12px;background:#fffffff0;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
 .tira{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
 .tira button{flex:none;width:52px;height:62px;border-radius:6px;overflow:hidden;border:2px solid transparent;background:var(--rosa)}
 .tira button[aria-pressed=true]{border-color:var(--vino)}
@@ -77,6 +78,7 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .tallas button{min-width:44px;height:44px;padding:0 12px;border:1px solid #bfaeb6;border-radius:8px;font-weight:600;font-size:15px}
 .tallas [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .tallas [disabled]{color:#a5979d;text-decoration:line-through;border-style:dashed;cursor:not-allowed}
+.tit{margin-bottom:12px}.p .btn{margin-top:auto;width:100%}
 .mas{display:flex;justify-content:center;padding:40px 0}
 .vacio{grid-column:1/-1;background:var(--rosa);border-radius:10px;padding:48px 20px;text-align:center}
 .info{background:var(--rosa);margin-top:48px;padding:44px 0}
@@ -110,6 +112,7 @@ dialog::backdrop{background:#22131acc}
 .fic .tallas{margin:0}
 .can{display:inline-flex;align-items:center;border:1px solid #bfaeb6;border-radius:8px}
 .can button{width:44px;height:44px;font-size:20px}.can b{min-width:28px;text-align:center}
+.listo{display:grid;gap:10px;background:#e9f5ee;border-radius:10px;padding:16px}.listo b{color:var(--ok);font-size:18px}.listo small{color:var(--sub);font-size:14px}
 .fila{display:flex;gap:12px;align-items:center}.fila .btn{flex:1}
 #caja{width:min(520px,100vw);height:100dvh;margin:0 0 0 auto}
 #caja .in{display:flex;flex-direction:column;height:100%}
@@ -220,10 +223,11 @@ const tallas=p=>{const s=est(p),c=col(p,s.c);return `<div class="tallas" role="g
 const precio=p=>`<div class="pre ${p.p<p.o?'of':''}">${p.p<p.o?`<s>${$m(p.o)}</s>`:''}${$m(p.p)}</div>`;
 const boton=p=>{const s=est(p),c=col(p,s.c),no=s.c&&(!c||!c.ok);return `<button class="btn" data-add ${no?'disabled':''}>${no?'Color no disponible':'Agregar al carrito'}</button>`};
 const grande=(p,x)=>{const a=esc(p.n+(x.c?', color '+x.c:''));return x.t==='M'?`<img ${at(x.f)} alt="${a}" loading="lazy">`:`<img class="f" ${at(x.f)} alt="" loading="lazy"><img class="c" ${at(x.f)} alt="${a}" loading="lazy">`};
-/* Portada: solo foto (con el % si hay oferta), nombre, clave y precio. Todo lo demás se elige en el zoom. */
+/* Portada: foto (con % si hay oferta), nombre, clave, precio y Comprar. Color, talla y cantidad se eligen en el zoom. */
 function tarjeta(p){const k=$('#fColor').value,x=p.im[k?Math.max(0,fotoDe(p,k)):0]||{f:'',c:''};
-  return `<button class="foto" data-z aria-label="Ver fotos, colores y tallas de ${esc(p.n)}">${grande(p,x)}${p.p<p.o?`<span class="des">-${Math.round((1-p.p/p.o)*100)}%</span>`:''}</button>
-  <div class="tit"><h3>${esc(p.n)}<small>Clave ${esc(p.id)}</small></h3>${precio(p)}</div>`}
+  return `<button class="foto" data-z aria-label="Ver fotos, colores y tallas de ${esc(p.n)}">${grande(p,x)}${p.p<p.o?`<span class="des">-${Math.round((1-p.p/p.o)*100)}%</span>`:''}<span class="lupa">Ver ${p.im.length} fotos</span></button>
+  <div class="tit"><h3>${esc(p.n)}<small>Clave ${esc(p.id)}</small></h3>${precio(p)}</div>
+  <button class="btn" data-comprar aria-label="Comprar ${esc(p.n)}, clave ${esc(p.id)}">Comprar</button>`}
 
 /* ---------- catálogo ---------- */
 function filtra(){
@@ -262,25 +266,28 @@ function accion(e,p,re){const c=e.target.closest('[data-c]'),s=e.target.closest(
   if(s){est(p).s=s.dataset.s;est(p).e='';re();return 1}}
 $('#grid').onclick=e=>{
   if(e.target.id==='limpia'){cat='';$('#q').value='';['fTipo','fTalla','fColor','fPrecio'].forEach(i=>$('#'+i).value='');opciones();pinta();return}
-  const a=e.target.closest('.p');if(a)abreZoom(P(a.dataset.id))};
+  const a=e.target.closest('.p');if(a)abreZoom(P(a.dataset.id),e.target.closest('[data-comprar]'))};
 
 /* ---------- zoom con todas las fotos ---------- */
-let z=null,zq=1;
-function abreZoom(p){z=p;zq=1;est(p).e='';pintaZoom();$('#zoom').showModal();$('#zoom .in').scrollTop=0}
+let z=null,zq=1,ya='';
+/* Con Comprar, en celular baja directo a color y talla; en computadora ya se ven al lado. */
+function abreZoom(p,compra){z=p;zq=1;ya='';est(p).e='';pintaZoom();$('#zoom').showModal();const n=$('#zoom .in');n.scrollTop=0;if(compra)n.scrollTop=$('#zT').getBoundingClientRect().top-n.getBoundingClientRect().top}
 function pintaZoom(){const p=z,s=est(p),x=p.im[s.i];$('#esc').classList.remove('on');
   const i=$('#zI');i.outerHTML=`<img id="zI" ${at(x.f)} alt="${esc(p.n+(x.c?', color '+x.c:''))}">`;
   $('#zP').textContent=(x.c||{D:'Detalle',V:'Otra vista',M:'Modelo'}[x.t]||'')+` · ${s.i+1} de ${p.im.length}`;
   if($('#zT').dataset.id!==p.id||!$('#zT').children.length){$('#zT').dataset.id=p.id;$('#zT').innerHTML=p.im.map((y,k)=>`<button data-i="${k}" aria-label="Foto ${k+1}${y.c?', '+esc(y.c):''}"><img ${at(y.f)} alt=""></button>`).join('')}
   [...$('#zT').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===s.i);if(k===s.i){const t=$('#zT');t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+33}});
-  $('#fic').innerHTML=`<h2 id="zN">${esc(p.n)}</h2><div>${esc(p.c)} · Clave ${esc(p.id)}</div>${precio(p)}<h3>Color</h3>${circulos(p,1)}${leyenda(p)}<h3>Talla</h3>${tallas(p)}<div class="fila"><span class="can"><button data-q="-1" aria-label="Quitar una">−</button><b>${zq}</b><button data-q="1" aria-label="Agregar una">+</button></span>${boton(p)}</div><div class="sel">Entrega en ${C.cfg.dMin} a ${C.cfg.dMax} días hábiles en la ciudad de Puebla.</div>`}
+  $('#fic').innerHTML=`<h2 id="zN">${esc(p.n)}</h2><div>${esc(p.c)} · Clave ${esc(p.id)}</div>${precio(p)}<h3>Color</h3>${circulos(p,1)}${leyenda(p)}<h3>Talla</h3>${tallas(p)}${ya?`<div class="listo"><b>✓ Agregado al carrito</b><span>${esc(ya)}</span><button class="btn" data-pagar>Ver carrito y pagar</button><button class="btn alt" data-x>Seguir comprando</button><small>¿Quieres otra talla o color? Elígelo arriba.</small></div>`:`<div class="fila"><span class="can"><button data-q="-1" aria-label="Quitar una">−</button><b>${zq}</b><button data-q="1" aria-label="Agregar una">+</button></span>${boton(p)}</div>`}<div class="sel">Entrega en ${C.cfg.dMin} a ${C.cfg.dMax} días hábiles en la ciudad de Puebla.</div>`}
 function mueve(d){const n=z.im.length;verFoto(z,(est(z).i+d+n)%n);pintaZoom()}
 $('#ant').onclick=e=>{e.stopPropagation();mueve(-1)};$('#sig').onclick=e=>{e.stopPropagation();mueve(1)};
 $('#zT').onclick=e=>{const b=e.target.closest('[data-i]');if(b){verFoto(z,+b.dataset.i);pintaZoom()}};
 const origen=e=>{const r=$('#esc').getBoundingClientRect();$('#zI').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
 $('#esc').onclick=e=>{origen(e);$('#esc').classList.toggle('on')};
 $('#esc').onpointermove=e=>{if($('#esc').classList.contains('on'))origen(e)};
-$('#fic').onclick=e=>{const q=e.target.closest('[data-q]');if(q){zq=Math.min(20,Math.max(1,zq+ +q.dataset.q));pintaZoom();return}
-  if(accion(e,z,pintaZoom))return;if(e.target.closest('[data-add]'))agrega(z,zq,pintaZoom)};
+$('#fic').onclick=e=>{const q=e.target.closest('[data-q]');if(q){ya='';zq=Math.min(20,Math.max(1,zq+ +q.dataset.q));pintaZoom();return}
+  if(e.target.closest('[data-pagar]')){$('#zoom').close();pintaCarro();$('#caja').showModal();return}
+  if(accion(e,z,()=>{ya='';pintaZoom()}))return;
+  if(e.target.closest('[data-add]')){agrega(z,zq,pintaZoom);const b=$('#fic [data-pagar]');if(b){b.focus({preventScroll:true});$('#fic .listo').scrollIntoView({block:'nearest'})}}};
 $('#zoom').onkeydown=e=>{if(e.key==='ArrowLeft')mueve(-1);if(e.key==='ArrowRight')mueve(1)};
 
 /* ---------- carrito: cada color y talla es un renglón distinto ---------- */
@@ -288,7 +295,7 @@ function agrega(p,q,re){const s=est(p),c=col(p,s.c);
   s.e=!s.c?'Elige un color para agregar':!c||!c.ok?'Ese color no está disponible':!s.s?'Elige una talla para agregar':c.sin.includes(s.s)?'Esa talla está agotada en este color':'';
   if(s.e){re();return}
   const y=carro.find(i=>i.id===p.id&&i.c===s.c&&i.s===s.s);y?y.q=Math.min(20,y.q+q):carro.push({id:p.id,c:s.c,s:s.s,q});
-  cuenta();re();avisa(`Agregado: ${s.c}, ${s.s==='UNITALLA'?'unitalla':'talla '+s.s}`)}
+  ya=`${q} × ${s.c}, ${s.s==='UNITALLA'?'unitalla':s.s==='Por confirmar'?'talla por confirmar':'talla '+s.s}`;zq=1;cuenta();re()}
 const cuenta=()=>{guarda('tr_carro',carro);$('#cuenta').textContent=carro.reduce((a,i)=>a+i.q,0)};
 function revisaCarro(){const n=carro.length;carro=carro.filter(i=>{const p=P(i.id),c=p&&col(p,i.c);return c&&c.ok&&p.s.includes(i.s)&&!c.sin.includes(i.s)});if(carro.length<n)avisa('Quitamos del carrito productos que ya no están disponibles')}
 function totales(){const sub=carro.reduce((a,i)=>a+P(i.id).p*i.q,0),g=C.cfg,env=!sub||(g.gratis>0&&sub>=g.gratis)?0:g.envio;return{sub,env,total:sub+env,falta:g.gratis>0?g.gratis-sub:0}}
