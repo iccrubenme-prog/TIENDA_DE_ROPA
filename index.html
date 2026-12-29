@@ -176,7 +176,7 @@ html{scrollbar-gutter:stable}
 .cuelga svg{display:block;width:52%;height:54px;margin:0 auto -6px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .cuelga img{width:100%;height:var(--h);object-fit:cover;object-position:50% 12%;border-radius:10px;box-shadow:0 18px 34px -12px #2a0413b3;transition:scale .3s}
 .cuelga:hover img{scale:1.035}
-.prenda{width:auto;margin-right:22px}.prenda svg{width:104px;margin-bottom:-36px}.prenda img{position:relative;width:auto;height:calc((var(--h) + 46px)*var(--k));object-fit:contain;border-radius:0;box-shadow:none}
+.prenda{width:auto;margin-right:22px}.prenda svg{position:relative;left:var(--dx);width:40px;height:90px;margin-bottom:-72px}.prenda img{position:relative;width:auto;height:calc((var(--h) + 46px)*var(--k));object-fit:contain;border-radius:0;box-shadow:none}
 .riel{align-items:flex-start}.prenda .eti{bottom:22%;right:-8px}
 .eti{position:absolute;right:-10px;bottom:26px;background:var(--sol);color:var(--ink);font:700 22px/1 var(--t);padding:11px 14px 11px 26px;border-radius:22px 7px 7px 22px;transform-origin:12px 50%;animation:etiq 2.3s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.4s);text-align:right}
 .eti::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--vino)}
@@ -227,7 +227,7 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cats button{flex:0 0 42%;scroll-snap-align:start}
  .hero{display:flex;flex-direction:column;height:auto}.dice{align-self:stretch;padding:18px 14px 4px}.dice h2{font-size:clamp(36px,10.6vw,58px)}.dice h2>span{display:block}.desde{font-size:.6em}
  .dice p{display:none}.acc{margin-top:12px;flex-wrap:nowrap}.acc .btn{min-height:48px;flex:1;min-width:0;padding:0 10px;font-size:16px}
- .perch{--h:178px;padding-bottom:18px;-webkit-mask:none;mask:none}.perch::before{top:30px;height:6px}.riel{padding-top:20px;animation-duration:60s}.cuelga{margin-right:18px}.cuelga svg{height:42px}.prenda{margin-right:12px}.prenda svg{width:78px;margin-bottom:-27px}.prenda img{height:calc((var(--h) + 28px)*var(--k))}.eti{font-size:18px;padding:9px 10px 9px 22px;bottom:16px;right:-8px}.eti::before{left:8px}
+ .perch{--h:178px;padding-bottom:18px;-webkit-mask:none;mask:none}.perch::before{top:30px;height:6px}.riel{padding-top:20px;animation-duration:60s}.cuelga{margin-right:18px}.cuelga svg{height:42px}.prenda{margin-right:12px}.prenda svg{width:32px;height:70px;margin-bottom:-55px}.prenda img{height:calc((var(--h) + 28px)*var(--k))}.eti{font-size:18px;padding:9px 10px 9px 22px;bottom:16px;right:-8px}.eti::before{left:8px}
  .sello{left:auto;right:12px;bottom:auto;top:14px;width:88px;height:88px;font-size:12px}.sello b{font-size:26px}.pausa{right:8px;bottom:8px}
  .venta ul{display:grid;grid-template-columns:1fr 1fr;font-size:14px;line-height:1.25;gap:10px 14px}
  .cats button{aspect-ratio:1}
@@ -497,11 +497,13 @@ function listo(r,d,ped){
 
 /* Prendas recortadas que cuelgan en la portada: archivo en img/perchero, color, ancho, alto y tamaño relativo.
    Solo salen las que estén activas y con ese color disponible en la hoja. */
-const PERCHERO={"AT45":["at45","Olivo",282,284,0.82],"261058-B":["261058-b","Olivo",223,322,1],"26712":["26712","Hueso",276,305,0.9],"LIDYA":["lidya","Azul",291,312,0.86],"GL25120":["gl25120","Camel",222,306,1],"A1185":["a1185","Verde",281,245,0.8],"LJ25-118M":["lj25-118m","Marino",255,313,0.98],"25662":["25662","Marino",258,299,0.95],"261110-A":["261110-a","Rey",264,311,0.94],"62502":["62502","Rojo",287,316,0.92],"GUBBIO":["gubbio","Azul",354,384,0.92],"26722":["26722","Beige",282,312,0.92],"OXFORD NIÑO":["oxford-nino","Verde",351,296,0.7],"BAXTER":["baxter","Beige",384,393,0.74],"FERGIE":["fergie","Lila",348,394,0.74],"26665":["26665","Rosa",301,314,0.74],"26664":["26664","Verde",241,267,0.72],"CISSY BABY":["cissy-baby","Rosa",316,365,0.7]};
+const PERCHERO={"AT45":["at45","Olivo",282,284,0.82,-0.4],"261058-B":["261058-b","Olivo",223,322,1,-0.2],"26712":["26712","Hueso",276,305,0.9,0.0],"LIDYA":["lidya","Azul",291,312,0.86,-1.5],"GL25120":["gl25120","Camel",222,306,1,0.0],"A1185":["a1185","Verde",281,245,0.8,0.7],"LJ25-118M":["lj25-118m","Marino",255,313,0.98,-0.4],"25662":["25662","Marino",258,299,0.95,-0.6],"261110-A":["261110-a","Rey",264,311,0.94,0.0],"62502":["62502","Rojo",287,316,0.92,0.7],"GUBBIO":["gubbio","Azul",354,384,0.92,0.1],"26722":["26722","Beige",282,312,0.92,0.0],"OXFORD NIÑO":["oxford-nino","Verde",351,296,0.7,0.1],"BAXTER":["baxter","Beige",384,393,0.74,-0.1],"FERGIE":["fergie","Lila",348,394,0.74,-0.4],"26665":["26665","Rosa",301,314,0.74,-0.8],"26664":["26664","Verde",241,267,0.72,-0.4],"CISSY BABY":["cissy-baby","Rosa",316,365,0.7,-0.9]};
 /* ---------- portada: el perchero. Todo sale de la hoja: destacados, precios, envío y promociones ---------- */
 let hT=[],hI=0,hAnt='',hOff=false;
 const PLU={'Suéter':'suéteres','Pants':'pants','Rompevientos':'rompevientos'},plu=t=>PLU[t]||(/[aeiouáéíóú]$/i.test(t)?t+'s':t+'es').toLowerCase();
 const GANCHO='<svg viewBox="0 0 120 54" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M50 16c0-15 21-14 20 0-1 8-10 8-10 17M60 33L8 52M60 33l52 19"/></svg>';
+/* Solo la curva: el resto del gancho queda dentro de la prenda */
+const CURVA='<svg viewBox="0 0 40 90" aria-hidden="true"><path d="M10 16c0-15 21-14 20 0-1 8-10 8-10 17V88"/></svg>';
 function portada(){
   const g=C.cfg,m={};C.prods.forEach(p=>(m[p.t]=m[p.t]||[]).push(p.p));
   hT=Object.keys(m).filter(t=>m[t].length>2).sort((a,b)=>m[b].length-m[a].length).slice(0,6).map(t=>({t,n:plu(t),p:Math.min(...m[t])}));
@@ -513,7 +515,7 @@ function portada(){
   /* ofertas primero, luego destacados, alternando categorías */
   const f=C.cats.map(c=>C.prods.filter(p=>p.c===c&&(solas?sola(p):p.im[0]&&(p.d||p.p<p.o))).sort((a,b)=>(b.p<b.o)-(a.p<a.o)||b.d-a.d)),L=[];
   for(let i=0;L.length<14&&f.some(x=>x[i]);i++)f.forEach(x=>x[i]&&L.length<14&&L.push(x[i]));
-  const una=o=>L.map((p,n)=>`<button class="cuelga ${solas?'prenda':''}" style="--n:${n}${solas?';--k:'+PERCHERO[p.id][4]:''}" data-id="${esc(p.id)}" ${o?'tabindex="-1" aria-hidden="true"':`aria-label="${esc(p.n)}, ${$m(p.p)}"`}>${GANCHO}<img ${solas?`${at('img/perchero/'+PERCHERO[p.id][0]+'.webp')} width="${PERCHERO[p.id][2]}" height="${PERCHERO[p.id][3]}"`:at(p.im[0].f)} alt=""><span class="eti">${p.p<p.o?`<s>${$m(p.o)}</s>`:''}${$m(p.p)}</span></button>`).join(''),h=una(0)+una(1);
+  const una=o=>L.map((p,n)=>`<button class="cuelga ${solas?'prenda':''}" style="--n:${n}${solas?';--k:'+PERCHERO[p.id][4]+';--dx:'+PERCHERO[p.id][5]+'%':''}" data-id="${esc(p.id)}" ${o?'tabindex="-1" aria-hidden="true"':`aria-label="${esc(p.n)}, ${$m(p.p)}"`}>${solas?CURVA:GANCHO}<img ${solas?`${at('img/perchero/'+PERCHERO[p.id][0]+'.webp')} width="${PERCHERO[p.id][2]}" height="${PERCHERO[p.id][3]}"`:at(p.im[0].f)} alt=""><span class="eti">${p.p<p.o?`<s>${$m(p.o)}</s>`:''}${$m(p.p)}</span></button>`).join(''),h=una(0)+una(1);
   if(h!==hAnt){hAnt=h;$('#riel').innerHTML=h}
   const mx=Math.max(0,...C.prods.map(p=>Math.round((1-p.p/p.o)*100)));$('#sello').hidden=!mx;$('#sello').innerHTML=`Hasta<b>-${mx}%</b>Ver ofertas`;
   $('.perch').hidden=!L.length;hI=hI%(hT.length||1);prenda()}
