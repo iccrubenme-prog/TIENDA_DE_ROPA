@@ -105,7 +105,7 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .cpf{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.cpf label{font-weight:600;font-size:15px;flex:1 1 170px}.cpf label+label{flex:0 1 120px}.cpf input{display:block;width:100%;margin-top:4px;height:46px;border:1px solid var(--vino);border-radius:8px;padding:0 12px;background:#fff;font-weight:400;font-size:16px}
 .info h3{font-size:18px;margin:14px 0 4px}#tPuntos a,.pto a{color:var(--vino)}#cpr{font-weight:600;margin-top:10px}
 .modo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modo .pago{margin:0;align-items:flex-start}.modo small,.pto small{display:block;font-weight:400;color:var(--sub);font-size:14px}
-.ptos h4{margin:12px 0 6px;font:600 15px Figtree,sans-serif;color:var(--sub)}.pto{align-items:center}.pto input{flex:none}.pto span{flex:1}.pto a{flex:none;font-weight:500;font-size:14px;white-space:nowrap;padding:6px 0}
+.ptos .pto{padding:5px 12px;min-height:48px;margin-bottom:6px;line-height:1.3}.ptos h4{margin:10px 0 4px;font:600 15px Figtree,sans-serif;color:var(--sub)}.pto{align-items:center}.pto input{flex:none}.pto span{flex:1}.pto a{flex:none;font-weight:500;font-size:14px;white-space:nowrap;padding:6px 0}
 .cotiza{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cotiza p{margin:0;flex:1 1 180px;font-weight:600;color:var(--ok)}.cotiza p.err{color:var(--bad)}.campos+.cotiza{margin-top:12px}
 footer{background:var(--vino);color:#fff;padding:26px 0}
 footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}footer a{color:#fff}
@@ -116,9 +116,8 @@ dialog::backdrop{background:#22131acc}
 #zoom .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-rows:minmax(0,1fr);height:100%}
 #zoom .x{position:absolute;top:8px;right:8px;z-index:3}
 .gal{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#f6eff2}
-.esc{position:relative;overflow:hidden;cursor:zoom-in}
+.esc{position:relative;overflow:hidden}
 .esc img{width:100%;height:100%;object-fit:contain}
-.esc.on{cursor:zoom-out}.esc.on img{transform:scale(2.4)}
 .nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;background:#fff;border-radius:50%;font-size:24px;z-index:2;box-shadow:0 2px 10px #0002}
 .ant{left:12px}.sig{right:12px}
 .pie{position:absolute;left:12px;top:12px;background:#fff;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:600}
@@ -141,7 +140,17 @@ dialog::backdrop{background:#22131acc}
 .th{gap:12px;padding-left:18px}.th h2{flex:1;font-size:20px;border-left:1px solid #ffffff59;padding-left:12px}
 .lg{flex:none}.lg svg{display:block;height:36px;width:auto}.th .lg{min-height:46px}.esc .lg{display:none}#pe:empty{margin:0}
 @media(max-width:430px){.th{gap:10px;padding:10px 8px 10px 16px}.th .lg svg{height:32px}.th h2{font-size:18px;padding-left:10px;white-space:nowrap}}@media(max-width:374px){.th .lg svg{height:28px}.th h2{font-size:17px}}.th .x{background:none;color:#fff}
-.cu{flex:1;overflow:auto;padding:14px 22px}
+.cu{flex:1;overflow:auto;padding:14px 22px;position:relative;min-height:0}#caja{overflow:hidden}
+/* pedido por pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 22px 0}.pasos:empty{display:none}
+.pasos button{border-top:4px solid var(--line);padding:6px 0 4px;text-align:left;font-weight:600;font-size:14px;color:var(--sub)}.pasos button[disabled]{cursor:default}
+.pasos .ya{border-color:var(--vino)}.pasos [aria-current]{border-color:var(--vino);color:var(--vino)}
+.tot{position:relative}.tot .dos{display:grid;grid-template-columns:1fr 1.9fr;gap:10px;padding:0}.tot .dos .btn{margin:0;padding:0 8px}
+#ped fieldset{margin:0 0 18px}#ped legend:focus{outline:none}#ped .fe{margin:-4px 0 10px}#rD p{margin:0 0 12px}
+.tot>#tot{display:block;padding:0}
+.baja{position:absolute;left:0;right:0;bottom:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:76px;padding:32px 0 0;background:linear-gradient(#fff0,#fff 58%);color:var(--vino);font-weight:600;font-size:15px}
+.baja svg{animation:baja 1.4s ease-in-out infinite}@keyframes baja{50%{transform:translateY(4px)}}
+.baja svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .li{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .li img{width:84px;height:106px;object-fit:cover;object-position:50% 20%;border-radius:8px;background:var(--rosa)}
 .li p{margin:2px 0 8px;color:var(--sub);font-size:15px}.li .can button{width:40px;height:40px}
@@ -219,7 +228,8 @@ html{scrollbar-gutter:stable}
 @media(min-width:901px) and (max-height:760px){.lado{padding-top:14px}.lado h2{font-size:17px;margin-bottom:4px}.lado h2~h2{margin-top:10px}#lC button{min-height:36px;padding-block:2px}#lC img,#lC svg{width:30px;height:30px}#lC svg{padding:6px}#lF .filtros{gap:6px}#lF .fh{min-height:36px;padding-block:3px}}
 html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana abierta */
 .cu,.fic,.tira,#hoja{overscroll-behavior:contain}
-.esc{touch-action:pan-y pinch-zoom}.esc.on{touch-action:none}
+/* las fotos no se amplían: ni con dos dedos ni con doble toque */
+#zoom,.foto,.perch,.li img,#hC img{touch-action:pan-x pan-y}.esc{touch-action:pan-y}
 .bt,.bc,.bs{display:flex;flex-direction:column;gap:12px}
 .abajo,#hoja .solo{display:none}
 #hoja{width:min(560px,100%);margin:auto auto 0;border-radius:18px 18px 0 0;max-height:85%;overflow:auto;padding:0 18px 18px}
@@ -334,7 +344,7 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
   <div class="gal"><div class="esc" id="esc"><img id="zI" alt=""><span class="lg" aria-hidden="true"></span><span class="pie" id="zP"></span><button class="nav ant" id="ant" aria-label="Foto anterior">‹</button><button class="nav sig" id="sig" aria-label="Foto siguiente">›</button></div><div class="tira" id="zT"></div></div>
   <div class="fic" id="fic"></div>
 </div></dialog>
-<dialog id="caja" aria-labelledby="cT"><div class="in"><div class="th"><button class="lg" data-x aria-label="Kuelga, volver a la tienda"></button><h2 id="cT">Tu carrito</h2><button class="x" data-x aria-label="Cerrar">×</button></div><div class="cu" id="cu"></div><div class="tot" id="tot"></div></div></dialog>
+<dialog id="caja" aria-labelledby="cT"><div class="in"><div class="th"><button class="lg" data-x aria-label="Kuelga, volver a la tienda"></button><h2 id="cT">Tu carrito</h2><button class="x" autofocus data-x aria-label="Cerrar">×</button></div><div class="pasos" id="pasos"></div><div class="cu" id="cu"></div><div class="tot"><button class="baja" id="baja" hidden>Desliza para ver más<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div id="tot"></div></div></div></dialog>
 <div id="aviso" role="status" aria-live="polite" popover="manual"></div>
 
 <script>
@@ -440,7 +450,7 @@ function monta(){
   const g=C.cfg;document.title=g.nombre==='Tienda de Ropa'?'Kuelga':g.nombre;
   $('#promo').hidden=!C.promos.length;$('#promo .w').textContent=C.promos.map(p=>p.n+(p.fin?' hasta el '+new Date(p.fin+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'long'}):'')).join('  ·  ');
   $('#tZona').textContent='Entrega en '+lugares();
-  $('#tEnvio').textContent='Entregamos solo los sábados, por la mañana o por la tarde. En estos puntos es sin costo.';
+  $('#tEnvio').textContent='Entregamos solo los sábados, por la mañana o por la tarde. '+sabado().pide+' En estos puntos es sin costo.';
   $('#tPuntos').innerHTML=ciudades().map(c=>`<p><b>${esc(c)}:</b> ${ent().puntos.filter(x=>x.c===c).map(x=>`<a href="${esc(mapa(x))}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(', ')}.</p>`).join('');
   $('#tDom').textContent=`Gratis si estás cerca de nosotros. Más lejos, desde ${$m(ent().min)} según la distancia.`+(g.gratis?` Gratis en compras desde ${$m(g.gratis)}.`:'');
   $('#tCambio').textContent=g.cambio?`Tienes ${g.cambio} días naturales para cambiar tu prenda si no te queda o no te gusta.`:'';
@@ -460,18 +470,15 @@ $('#grid').onclick=e=>{
 /* ---------- zoom con todas las fotos ---------- */
 let z=null,zq=1,ya='';
 function abreZoom(p){z=p;zq=1;ya='';est(p).e='';pintaZoom();$('#zoom').showModal();$('#fic').scrollTop=0}
-function pintaZoom(){const p=z,s=est(p),x=p.im[s.i];$('#esc').classList.remove('on');
+function pintaZoom(){const p=z,s=est(p),x=p.im[s.i];
   const i=$('#zI');i.outerHTML=`<img id="zI" ${at(x.f)} alt="${esc(p.n+(x.c?', color '+x.c:''))}">`;
   $('#zP').textContent=(x.c||{D:'Detalle',V:'Otra vista',M:'Modelo'}[x.t]||'')+` · ${s.i+1} de ${p.im.length}`;
   if($('#zT').dataset.id!==p.id||!$('#zT').children.length){$('#zT').dataset.id=p.id;$('#zT').innerHTML=p.im.map((y,k)=>`<button data-i="${k}" aria-label="Foto ${k+1}${y.c?', '+esc(y.c):''}"><img ${at(y.f)} alt=""></button>`).join('')}
   [...$('#zT').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===s.i);if(k===s.i){const t=$('#zT');t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+33}});
-  $('#fic').innerHTML=`<div class="bt"><h2 id="zN">${esc(p.n)}</h2><div>${esc(p.c)} · Clave ${esc(p.id)}</div>${precio(p)}</div><div class="bc"><h3>Color</h3>${circulos(p,1)}${leyenda(p)}</div><div class="bs"><h3>Talla</h3>${tallas(p)}${s.e?`<div class="sel mal" role="alert">${esc(s.e)}</div>`:''}${ya?`<div class="listo"><b>✓ Agregado al carrito</b><span>${esc(ya)}</span><button class="btn" data-pagar>Ver carrito y pagar</button><button class="btn alt" data-x>Seguir comprando</button><small>¿Quieres otra talla o color? Elígelo arriba.</small></div>`:`<div class="fila"><span class="can"><button data-q="-1" aria-label="Quitar una">−</button><b>${zq}</b><button data-q="1" aria-label="Agregar una">+</button></span>${boton(p)}</div>`}<div class="sel ent">Entregas los sábados en ${esc(lugares())}.</div></div>`}
+  $('#fic').innerHTML=`<div class="bt"><h2 id="zN">${esc(p.n)}</h2><div>${esc(p.c)} · Clave ${esc(p.id)}</div>${precio(p)}</div><div class="bc"><h3>Color</h3>${circulos(p,1)}${leyenda(p)}</div><div class="bs"><h3>Talla</h3>${tallas(p)}${s.e?`<div class="sel mal" role="alert">${esc(s.e)}</div>`:''}${ya?`<div class="listo"><b>✓ Agregado al carrito</b><span>${esc(ya)}</span><button class="btn" data-pagar>Ver carrito y pagar</button><button class="btn alt" data-x>Seguir comprando</button><small>¿Quieres otra talla o color? Elígelo arriba.</small></div>`:`<div class="fila"><span class="can"><button data-q="-1" aria-label="Quitar una">−</button><b>${zq}</b><button data-q="1" aria-label="Agregar una">+</button></span>${boton(p)}</div>`}<div class="sel ent">${sabado().pide}</div></div>`}
 function mueve(d){const n=z.im.length;verFoto(z,(est(z).i+d+n)%n);pintaZoom()}
 $('#ant').onclick=e=>{e.stopPropagation();mueve(-1)};$('#sig').onclick=e=>{e.stopPropagation();mueve(1)};
 $('#zT').onclick=e=>{const b=e.target.closest('[data-i]');if(b){verFoto(z,+b.dataset.i);pintaZoom()}};
-const origen=e=>{const r=$('#esc').getBoundingClientRect();$('#zI').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
-$('#esc').onclick=e=>{origen(e);$('#esc').classList.toggle('on')};
-$('#esc').onpointermove=e=>{if($('#esc').classList.contains('on'))origen(e)};
 $('#fic').onclick=e=>{const q=e.target.closest('[data-q]');if(q){ya='';zq=Math.min(20,Math.max(1,zq+ +q.dataset.q));pintaZoom();return}
   if(e.target.closest('[data-pagar]')){$('#zoom').close();pintaCarro();$('#caja').showModal();return}
   if(accion(e,z,()=>{ya='';pintaZoom()}))return;
@@ -487,33 +494,51 @@ function agrega(p,q,re){const s=est(p),c=col(p,s.c);
 const cuenta=()=>{guarda('tr_carro',carro);const n=carro.reduce((a,i)=>a+i.q,0);$('#cuenta').textContent=$('#cuenta2').textContent=n;$('#cuenta2').hidden=!n};
 function revisaCarro(){const n=carro.length;carro=carro.filter(i=>{const p=P(i.id),c=p&&col(p,i.c);return c&&c.ok&&p.s.includes(i.s)&&!c.sin.includes(i.s)});if(carro.length<n)avisa('Quitamos del carrito productos que ya no están disponibles')}
 function totales(){const sub=carro.reduce((a,i)=>a+P(i.id).p*i.q,0),g=C.cfg,dom=borr().entrega==='domicilio',env=!dom?0:!cot?null:g.gratis>0&&sub>=g.gratis?0:cot.envio;return{sub,env,dom,total:sub+(env||0),falta:g.gratis>0?g.gratis-sub:0}}
-function pintaCarro(){$('#cT').textContent='Tu carrito';
+/* Entregas en sábado: los pedidos hechos hasta el miércoles (hora del centro) salen ese sábado; los demás, el siguiente */
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],TURNO={'mañana':'10:00 a 14:00','tarde':'14:00 a 19:00'};
+const dia=f=>`${f.getDate()} de ${MES[f.getMonth()]}`;
+function sabado(){const h=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'})),n=h.getDay(),s=new Date(h.getFullYear(),h.getMonth(),h.getDate()+6-n+(n>3?7:0)),l=new Date(s);l.setDate(s.getDate()-3);
+  return{largo:'sábado '+dia(s),corto:`Sábado ${s.getDate()} ${MES[s.getMonth()].slice(0,3)}`,pide:`Pide ${n===3?'hoy mismo':'a más tardar el miércoles '+dia(l)} y recibe el sábado ${dia(s)}.`}}
+function pintaCarro(){$('#pasos').innerHTML='';$('#cT').textContent='Tu carrito';
   if(!carro.length){$('#cu').innerHTML='<div class="fin"><p>Tu carrito está vacío.</p></div>';$('#tot').innerHTML='<button class="btn" data-x>Ver catálogo</button>';return}
   $('#cu').innerHTML=carro.map((i,k)=>{const p=P(i.id),f=p.im[Math.max(0,fotoDe(p,i.c))];return `<div class="li"><img ${at(f.f)} alt=""><div><b>${esc(p.n)}</b><p>${esc(i.c)} · ${esc(i.s==='UNITALLA'?'Unitalla':'Talla '+i.s)}</p><span class="can"><button data-k="${k}" data-d="-1" aria-label="Quitar una">−</button><b>${i.q}</b><button data-k="${k}" data-d="1" aria-label="Agregar una">+</button></span></div><div style="text-align:right"><b>${$m(p.p*i.q)}</b><br><button data-k="${k}" data-d="0"><u>Quitar</u></button></div></div>`}).join('');
-  const t=totales();$('#tot').innerHTML=`<div><span>Subtotal</span><span>${$m(t.sub)}</span></div><div class="sel">Entregas los sábados: gratis en puntos de ${esc(lugares())}, o cotiza tu envío a domicilio en el siguiente paso.</div>${t.falta>0?`<div class="sel">Te faltan ${$m(t.falta)} para el envío a domicilio gratis.</div>`:''}<div class="g"><span>Total</span><span>${$m(t.sub)}</span></div><button class="btn" id="sigue">Continuar con el pedido</button>`}
+  const t=totales();$('#tot').innerHTML=`<div><span>Subtotal</span><span>${$m(t.sub)}</span></div><div class="sel" style="display:block"><b>${sabado().pide}</b> Entrega gratis en puntos de ${esc(lugares())}, o a domicilio.</div>${t.falta>0?`<div class="sel">Te faltan ${$m(t.falta)} para el envío a domicilio gratis.</div>`:''}<div class="g"><span>Total</span><span>${$m(t.sub)}</span></div><button class="btn" id="sigue">Continuar con el pedido</button>`}
 $('#abrir').onclick=()=>{pintaCarro();$('#caja').showModal()};
 $('#cu').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,d=+b.dataset.d;d?carro[k].q=Math.min(20,carro[k].q+d):carro[k].q=0;if(carro[k].q<1)carro.splice(k,1);cuenta();pintaCarro()};
-$('#tot').onclick=e=>{if(e.target.id==='sigue')formulario();if(e.target.id==='vuelve')pintaCarro()};
+$('#tot').onclick=e=>{if(e.target.id==='sigue'){paso=1;formulario();$('#cu').scrollTop=0}if(e.target.id==='vuelve')paso>1?ver(paso-1):pintaCarro()};
 
 /* ---------- pedido ---------- */
-let idPedido='',cot=null;
+let idPedido='',cot=null,paso=1,fecha='';
 const CAMPOS=[['nombre','Nombre completo','name',1],['tel','WhatsApp (10 dígitos)','tel'],['correo','Correo (opcional)','email'],];
 const DOM=[['calle','Calle y número','address-line1',1],['colonia','Colonia','address-level3'],['cp','Código postal','postal-code'],['ref','Referencias (opcional)','off',1]];
-const txtEnv=t=>t.env===null?'Por cotizar':t.env?$m(t.env):'Gratis',txtBtn=t=>t.env===null?'Cotizar envío':`Hacer pedido por ${$m(t.total)}`;
+const txtEnv=t=>t.env===null?'Por cotizar':t.env?$m(t.env):'Gratis',txtBtn=t=>paso===1&&t.env===null?'Cotizar envío':paso<3?'Continuar':`Hacer pedido por ${$m(t.total)}`;
 const borr=v=>{try{if(v)sessionStorage.setItem('tr_datos',JSON.stringify(v));else return JSON.parse(sessionStorage.getItem('tr_datos'))||{}}catch(e){return{}}};
-const HOR=['Sábado en la mañana (10:00 a 14:00)','Sábado en la tarde (14:00 a 19:00)'];
+const PASOS=['Entrega','Tus datos','Confirmar'];
+/* muestra un paso del pedido; los campos de los otros pasos siguen en el formulario */
+function ver(n,foco=1){paso=n;$('#ped').querySelectorAll('[data-p]').forEach(x=>x.hidden=+x.dataset.p!==n);
+  $('#pasos').innerHTML=PASOS.map((x,i)=>`<button type="button" data-ir="${i+1}" class="${i+1<n?'ya':''}" ${i+1===n?'aria-current="step"':''} ${i+1>=n?'disabled':''}>${i+1}. ${x}</button>`).join('');
+  $('#vuelve').textContent=n>1?'Atrás':'Volver';$('#pe').textContent='';
+  if(n===3){const d=Object.fromEntries(new FormData($('#ped')));fecha=sabado().largo;$('#rD').innerHTML=`<p><b>${esc(d.entrega==='punto'?d.punto:`${d.calle}, ${d.colonia}, CP ${d.cp}`)}</b><br>${fecha[0].toUpperCase()+fecha.slice(1)}, ${esc(d.horario)} (${TURNO[d.horario]})</p><p>${esc(d.nombre)} · ${esc(d.tel)}</p>`}
+  refresca();if(foco){$('#cu').scrollTop=0;$(`#ped [data-p="${n}"] legend`).focus({preventScroll:true})}}
+$('#pasos').onclick=e=>{const b=e.target.closest('[data-ir]');if(b)ver(+b.dataset.ir)};
+function avanza(){const d=Object.fromEntries(new FormData($('#ped')));
+  if(paso===1){if(faltaP(d))return;if(d.entrega==='domicilio'){if(marca(revisaDom(d)))return;if(!cot){cotiza();return}}ver(2)}
+  else if(paso===2){if(!marca(revisaTu(d)))ver(3)}else envia()}
+const telLimpio=t=>t.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
+const revisaTu=d=>({nombre:d.nombre.trim().length<3?'Escribe tu nombre completo':'',tel:telLimpio(d.tel).length!==10?'Escribe 10 dígitos':'',correo:d.correo&&!/^\S+@\S+\.\S+$/.test(d.correo)?'Revisa el correo':''});
+function faltaP(d){if(d.entrega!=='punto'||d.punto)return 0;$('#pm').textContent='Elige dónde quieres recibir tu pedido';$('#pm').scrollIntoView({block:'center'});return 1}
 function formulario(err=''){const d=borr(),t=totales();idPedido=idPedido||(self.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
   $('#cT').textContent='Tu entrega';
   const dom=d.entrega==='domicilio',campo=([k,l,a,w])=>`<label class="${w?'t':''}">${l}<input id="d_${k}" name="${k}" autocomplete="${a}" ${k==='tel'||k==='cp'?'inputmode="numeric"':''} ${k==='cp'?'maxlength="5"':''} value="${esc(d[k]||'')}"><em></em></label>`;
-  $('#cu').innerHTML=`<form id="ped" novalidate><fieldset style="margin-top:4px"><legend>¿Cómo lo recibes?</legend><div class="modo"><label class="pago"><input type="radio" name="entrega" value="punto" ${dom?'':'checked'}><span>Punto de entrega<small>Gratis</small></span></label><label class="pago"><input type="radio" name="entrega" value="domicilio" ${dom?'checked':''}><span>A domicilio<small>Cotiza tu envío</small></span></label></div>
+  $('#cu').innerHTML=`<form id="ped" novalidate><button hidden></button><fieldset data-p="1"><legend tabindex="-1">¿Cómo lo recibes?</legend><div class="modo"><label class="pago"><input type="radio" name="entrega" value="punto" ${dom?'':'checked'}><span>Punto de entrega<small>Gratis</small></span></label><label class="pago"><input type="radio" name="entrega" value="domicilio" ${dom?'checked':''}><span>A domicilio<small>Cotiza tu envío</small></span></label></div>
   ${dom?`<div class="campos" style="margin-top:14px">${DOM.map(campo).join('')}</div><div class="cotiza"><button type="button" class="btn alt" id="cotizar">Cotizar envío</button><p id="cm" role="status"></p></div>`
-  :`<div class="ptos">${ciudades().map(c=>`<h4>${esc(c)}</h4>`+ent().puntos.filter(x=>x.c===c).map(x=>`<label class="pago pto"><input type="radio" name="punto" value="${esc(x.n)}" ${d.punto===x.n?'checked':''}><span>${esc(x.n)}</span><a href="${esc(mapa(x))}" target="_blank" rel="noopener" aria-label="Ver ${esc(x.n)} en el mapa">Ver mapa</a></label>`).join('')).join('')}<p class="err" id="pm" role="alert" style="margin:4px 0"></p></div>`}</fieldset>
-  <div class="campos">${CAMPOS.map(campo).join('')}</div><fieldset><legend>Entrega en sábado</legend><p class="sel" style="margin:-4px 0 8px">Solo entregamos los sábados. Elige tu horario.</p><div class="modo">${HOR.map((h,i)=>`<label class="pago"><input type="radio" name="horario" value="${h}" ${d.horario===h||(!i&&!HOR.includes(d.horario))?'checked':''}><span>${h.split(' (')[0].replace('Sábado en la ma','Ma').replace('Sábado en la t','T')}<small>${h.slice(h.indexOf('(')+1,-1)}</small></span></label>`).join('')}</div></fieldset>
+  :`<div class="ptos"><p class="err" id="pm" role="alert" style="margin:8px 0 0"></p>${ciudades().map(c=>`<h4>${esc(c)}</h4>`+ent().puntos.filter(x=>x.c===c).map(x=>`<label class="pago pto"><input type="radio" name="punto" value="${esc(x.n)}" ${d.punto===x.n?'checked':''}><span>${esc(x.n)}</span><a href="${esc(mapa(x))}" target="_blank" rel="noopener" aria-label="Ver ${esc(x.n)} en el mapa">Ver mapa</a></label>`).join('')).join('')}</div>`}</fieldset>
+  <div data-p="2"><fieldset><legend tabindex="-1">Recíbelo el ${sabado().largo}</legend><p class="sel fe">Solo entregamos los sábados. Elige tu horario.</p><div class="modo">${Object.keys(TURNO).map((h,i)=>`<label class="pago"><input type="radio" name="horario" value="${h}" ${d.horario===h||(!i&&!TURNO[d.horario])?'checked':''}><span>${h[0].toUpperCase()+h.slice(1)}<small>${TURNO[h]}</small></span></label>`).join('')}</div></fieldset><fieldset><legend>Tus datos</legend><div class="campos">${CAMPOS.map(campo).join('')}</div></fieldset></div>
   <input class="sr" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <fieldset><legend>Forma de pago</legend>${C.cfg.pagos.map((p,i)=>`<label class="pago"><input type="radio" name="pago" value="${esc(p)}" ${(d.pago||C.cfg.pagos[0])===p||(!C.cfg.pagos.includes(d.pago)&&!i)?'checked':''}>${esc(p)}</label>`).join('')||'<p>Por ahora no hay formas de pago activas.</p>'}</fieldset>
-  <div class="res">${carro.map(i=>{const p=P(i.id);return `<div><span>${i.q} × ${esc(p.n)} (${esc(i.c)}, ${esc(i.s)})</span><span>${$m(p.p*i.q)}</span></div>`}).join('')}<div><span>${dom?'Envío a domicilio':'Punto de entrega'}</span><span id="rE">${txtEnv(t)}</span></div><div class="g"><span>Total</span><span id="rT">${$m(t.total)}</span></div></div></form>`;
-  $('#tot').innerHTML=`<p class="err" id="pe" role="alert">${esc(err)}</p><button class="btn" id="enviar">${txtBtn(t)}</button><button class="btn alt" id="vuelve">Volver al carrito</button>`;
-  const f=$('#ped');f.oninput=e=>{const l=e.target.closest('.mal');if(l){l.classList.remove('mal');l.querySelector('em').textContent=''}const x=Object.fromEntries(new FormData(f));delete x.web;const v=borr();borr({...v,...x});if(e.target.name==='entrega'){cot=null;formulario();$(`[name=entrega][value=${x.entrega}]`).focus();return}if(e.target.name==='punto')$('#pm').textContent='';if(['calle','colonia','cp'].includes(e.target.name)&&cot){cot=null;refresca()}};if(dom){$('#cotizar').onclick=cotiza;if(cot)refresca()}f.onsubmit=e=>{e.preventDefault();envia()};$('#enviar').onclick=envia}
+  <div data-p="3"><fieldset><legend tabindex="-1">Revisa tu entrega</legend><div class="res" id="rD"></div></fieldset><fieldset><legend>Forma de pago</legend>${C.cfg.pagos.map((p,i)=>`<label class="pago"><input type="radio" name="pago" value="${esc(p)}" ${(d.pago||C.cfg.pagos[0])===p||(!C.cfg.pagos.includes(d.pago)&&!i)?'checked':''}>${esc(p)}</label>`).join('')||'<p>Por ahora no hay formas de pago activas.</p>'}</fieldset>
+  <div class="res">${carro.map(i=>{const p=P(i.id);return `<div><span>${i.q} × ${esc(p.n)} (${esc(i.c)}, ${esc(i.s==='UNITALLA'?'Unitalla':i.s)})</span><span>${$m(p.p*i.q)}</span></div>`}).join('')}<div><span>${dom?'Envío a domicilio':'Punto de entrega'}</span><span id="rE">${txtEnv(t)}</span></div><div class="g"><span>Total</span><span id="rT">${$m(t.total)}</span></div></div></div></form>`;
+  $('#tot').innerHTML=`<p class="err" id="pe" role="alert"></p><div class="dos"><button class="btn alt" id="vuelve"></button><button class="btn" id="enviar"></button></div>`;
+  const f=$('#ped');f.oninput=e=>{const l=e.target.closest('.mal');if(l){l.classList.remove('mal');l.querySelector('em').textContent=''}const x=Object.fromEntries(new FormData(f));delete x.web;const v=borr();borr({...v,...x});if(e.target.name==='entrega'){cot=null;formulario();$(`[name=entrega][value=${x.entrega}]`).focus();return}if(e.target.name==='punto')$('#pm').textContent='';if(['calle','colonia','cp'].includes(e.target.name)&&cot){cot=null;refresca()}};if(dom)$('#cotizar').onclick=cotiza;f.onsubmit=e=>{e.preventDefault();avanza()};$('#enviar').onclick=avanza;if(dom&&!cot)paso=1;ver(paso,0);$('#pe').textContent=err}
 function refresca(){const t=totales();$('#rE').textContent=txtEnv(t);$('#rT').textContent=$m(t.total);$('#enviar').textContent=txtBtn(t);const m=$('#cm');if(m){m.className='';m.textContent=t.env===null?'':t.env?`Tu envío cuesta ${$m(t.env)}`:'Tu envío es gratis'}}
 const revisaDom=d=>({calle:d.calle.trim().length<4?'Escribe calle y número':'',colonia:d.colonia.trim().length<3?'Escribe tu colonia':'',cp:!/^\d{5}$/.test(d.cp)?'Son 5 dígitos':''});
 function marca(m){let mal='';for(const k in m){const l=$('#d_'+k).closest('label');l.classList.toggle('mal',!!m[k]);l.querySelector('em').textContent=m[k];if(m[k]&&!mal)mal=k}if(mal)$('#d_'+mal).focus();return mal}
@@ -521,11 +546,10 @@ async function cotiza(){const d=Object.fromEntries(new FormData($('#ped')));if(m
   const b=$('#cotizar'),e=$('#enviar');b.disabled=e.disabled=true;$('#cm').className='';$('#cm').textContent='Calculando…';const r=await pideCot(d.calle.trim(),d.colonia.trim(),d.cp);if(!$('#cotizar'))return;b.disabled=e.disabled=false;
   const n=Object.fromEntries(new FormData($('#ped')));if(['calle','colonia','cp'].some(k=>n[k]!==d[k])){cot=null;refresca();return}
   cot=r.ok?{envio:r.envio}:null;refresca();if(!r.ok){$('#cm').className='err';$('#cm').textContent=r.msg}$('#cm').scrollIntoView({block:'center'})}
-async function envia(){const f=$('#ped'),d=Object.fromEntries(new FormData(f));d.tel=d.tel.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
-  const g=C.cfg,m={nombre:d.nombre.trim().length<3?'Escribe tu nombre completo':'',tel:d.tel.length!==10?'Escribe 10 dígitos':'',correo:d.correo&&!/^\S+@\S+\.\S+$/.test(d.correo)?'Revisa el correo':'',...(d.entrega==='domicilio'?revisaDom(d):{})};
-  if(d.entrega==='punto'&&!d.punto){$('#pm').textContent='Elige dónde quieres recibir tu pedido';$('.ptos').scrollIntoView({block:'center'});return}
-  if(marca(m))return;
-  if(d.entrega==='domicilio'&&!cot){cotiza();return} if(!d.pago){$('#pe').textContent='No hay formas de pago activas.';return}
+async function envia(){const f=$('#ped'),d=Object.fromEntries(new FormData(f));d.tel=telLimpio(d.tel);
+  if(!d.pago){$('#pe').textContent='No hay formas de pago activas.';return}
+  const s=sabado();if(s.largo!==fecha){ver(3);$('#pe').textContent=`Tu entrega ahora es el ${s.largo}. Revisa y confirma.`;return}
+  d.horario=`${s.corto}, ${d.horario} (${TURNO[d.horario]})`;
   const t=totales(),b=$('#enviar');b.disabled=true;b.textContent='Enviando…';$('#pe').textContent='';
   const ped={id:idPedido,web:d.web,cliente:d,pago:d.pago,items:carro.map(i=>({id:i.id,color:i.c,talla:i.s,q:i.q})),total:t.total};
   let r;
@@ -533,12 +557,16 @@ async function envia(){const f=$('#ped'),d=Object.fromEntries(new FormData(f));d
   else try{r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify(ped)})).json()}catch(e){r={ok:false,msg:'No hubo conexión. Tu carrito sigue guardado; intenta de nuevo.'}}
   if(!r.ok){if(r.cambio){cot=null;await sincroniza();if(!carro.length){pintaCarro();avisa(r.msg);return}formulario(r.msg)}else{b.disabled=false;b.textContent=txtBtn(t);$('#pe').textContent=r.msg||'No se pudo guardar el pedido.'}return}
   listo(r,d,ped)}
-function listo(r,d,ped){
+function listo(r,d,ped){$('#pasos').innerHTML='';
   const donde=d.entrega==='punto'?d.punto:`${d.calle}, ${d.colonia}, CP ${d.cp}`;
   const txt=`Hola, hice el pedido ${r.folio}:\n`+ped.items.map(i=>`${i.q} x ${i.id} ${P(i.id).n}, ${i.color}, ${i.talla}`).join('\n')+`\nEntrega: ${donde}\nHorario: ${d.horario}\nTotal: ${$m(r.total)}\nPago: ${d.pago}`;
   carro=[];idPedido='';cot=null;cuenta();$('#cT').textContent=r.prueba?'Pedido de prueba':'Pedido recibido';
-  $('#cu').innerHTML=`<div class="fin"><h3>${r.prueba?'Así se verá la confirmación':'¡Gracias por tu compra!'}</h3>${r.prueba?'<p>Este pedido no se guardó porque la hoja de Google aún no está conectada.</p>':''}<p class="fo">${esc(r.folio)}</p><p>Total ${$m(r.total)} · ${esc(d.pago)}</p>${r.banco?`<div class="res" style="text-align:left"><b>Datos para transferir</b><br>${esc(r.banco.banco)}<br>CLABE ${esc(r.banco.clabe)}<br>${esc(r.banco.titular)}<br>Concepto: ${esc(r.folio)}</div>`:''}<p>${d.entrega==='punto'?'Entrega en':'Envío a'} <b>${esc(donde)}</b><br>${esc(d.horario)}</p><p>Te contactamos al ${esc(d.tel)} para confirmar tallas, colores y qué sábado te entregamos.</p>${C.cfg.wa&&!r.prueba?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(C.cfg.wa)}?text=${encodeURIComponent(txt)}">Confirmar por WhatsApp</a>`:''}</div>`;
+  $('#cu').innerHTML=`<div class="fin"><h3>${r.prueba?'Así se verá la confirmación':'¡Gracias por tu compra!'}</h3>${r.prueba?'<p>Este pedido no se guardó porque la hoja de Google aún no está conectada.</p>':''}<p class="fo">${esc(r.folio)}</p><p>Total ${$m(r.total)} · ${esc(d.pago)}</p>${r.banco?`<div class="res" style="text-align:left"><b>Datos para transferir</b><br>${esc(r.banco.banco)}<br>CLABE ${esc(r.banco.clabe)}<br>${esc(r.banco.titular)}<br>Concepto: ${esc(r.folio)}</div>`:''}<p>${d.entrega==='punto'?'Entrega en':'Envío a'} <b>${esc(donde)}</b><br>${esc(d.horario)}</p><p>Te contactamos al ${esc(d.tel)} para confirmar tallas y colores.</p>${C.cfg.wa&&!r.prueba?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(C.cfg.wa)}?text=${encodeURIComponent(txt)}">Confirmar por WhatsApp</a>`:''}</div>`;
   $('#tot').innerHTML='<button class="btn" data-x>Seguir viendo</button>'}
+/* aviso de que hay más contenido abajo, en carrito y pedido */
+const masAbajo=()=>{const c=$('#cu');$('#baja').hidden=c.scrollHeight-c.scrollTop-c.clientHeight<30};
+$('#cu').addEventListener('scroll',masAbajo,{passive:true});new ResizeObserver(masAbajo).observe($('#cu'));new MutationObserver(()=>requestAnimationFrame(masAbajo)).observe($('#cu'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+$('#baja').onclick=()=>$('#cu').scrollBy({top:$('#cu').clientHeight*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* Prendas recortadas que cuelgan en la portada: archivo en img/perchero, color, ancho, alto y tamaño relativo.
    Solo salen las que estén activas y con ese color disponible en la hoja. */
@@ -596,7 +624,7 @@ $('#hV').onclick=()=>{$('#hoja').close();aLista()};
 $('#lL').onclick=()=>{$('#hL').onclick();subeLista()};
 $('#hL').onclick=()=>{limpiaF();tope=24;pinta()};
 /* deslizar la foto con el dedo */
-let tx=null,ty=0;$('#esc').addEventListener('touchstart',e=>{tx=e.touches.length===1&&!$('#esc').classList.contains('on')?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+let tx=null,ty=0;$('#esc').addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
 $('#esc').addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx;tx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-ty)*1.5){e.preventDefault();mueve(dx<0?1:-1)}});
 
 /* ---------- varios ---------- */
