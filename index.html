@@ -51,7 +51,17 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 .cab h1{font-size:clamp(28px,4vw,42px)}
 .cab p{margin:4px 0 0;color:var(--sub)}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtros select{height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font-size:16px;max-width:190px}
+/* filtros propios: los <select> guardan el valor, lo que se ve son estos renglones y botones */
+.filtros select{display:none}
+.fg{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.fg.puesto{border-color:var(--vino)}
+.fh{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 14px;font-weight:600;text-align:left}
+.fh em{margin-left:auto;font-style:normal;font-weight:400;font-size:15px;color:var(--sub);text-align:right}.puesto .fh{background:var(--rosa);color:var(--vino)}.puesto .fh em{font-weight:600;color:var(--vino)}
+.fh svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.fh[aria-expanded=true] svg{transform:rotate(180deg)}
+.fh:focus-visible,.fops button:focus-visible{outline-offset:-3px}
+.fops{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 14px}
+.fops button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:46px;min-height:44px;padding:0 14px;border:1px solid #bfaeb6;border-radius:22px;font-weight:600;font-size:15px}
+@media(hover:hover){.fh:hover,.fops button:hover{background:#f6eff2}.puesto .fh:hover{background:var(--rosa)}}.fops button[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:#fff}
+.fops i{width:22px;height:22px;border-radius:50%;margin-left:-5px;box-shadow:inset 0 0 0 1px #0000002e,0 0 0 2px #fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(280px,18.5vw,360px),1fr));gap:36px 24px}
 .p{display:flex;flex-direction:column;cursor:pointer}
 .foto{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:var(--rosa);cursor:pointer}
@@ -195,11 +205,11 @@ html{scrollbar-gutter:stable}
  #lC button:hover{background:#f6eff2}#lC [aria-pressed=true],#lC [aria-pressed=true]:hover{background:var(--vino);color:#fff}
  #lC img,#lC svg{width:36px;height:36px;border-radius:8px;flex:none}#lC img{object-fit:cover;object-position:50% 62%}#lC svg{padding:8px;background:var(--rosa);color:var(--vino);fill:currentColor}
  #lC b{margin-left:auto;font-weight:500;font-size:14px;opacity:.75}
- #lF .filtros{display:grid;gap:8px}#lF select{max-width:none;width:100%}#lF select.puesto{border:2px solid var(--vino);background:var(--rosa);font-weight:600}
+ #lF .filtros{display:grid;gap:8px}#lF .fh{min-height:44px;padding-inline:12px}#lF .fops{gap:6px;padding:8px 10px 12px}#lF .fops button{min-height:38px;min-width:42px;padding:0 12px;font-size:14px}
  #lL{width:100%;margin-top:10px;min-height:42px}
  .cab{padding-top:28px}
 }
-@media(min-width:901px) and (max-height:760px){.lado{padding-top:14px}.lado h2{font-size:17px;margin-bottom:4px}.lado h2~h2{margin-top:10px}#lC button{min-height:36px;padding-block:2px}#lC img,#lC svg{width:30px;height:30px}#lC svg{padding:6px}#lF .filtros{gap:6px}#lF select{height:38px}}
+@media(min-width:901px) and (max-height:760px){.lado{padding-top:14px}.lado h2{font-size:17px;margin-bottom:4px}.lado h2~h2{margin-top:10px}#lC button{min-height:36px;padding-block:2px}#lC img,#lC svg{width:30px;height:30px}#lC svg{padding:6px}#lF .filtros{gap:6px}#lF .fh{min-height:36px;padding-block:3px}}
 html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana abierta */
 .cu,.fic,.tira,#hoja{overscroll-behavior:contain}
 .esc{touch-action:pan-y pinch-zoom}.esc.on{touch-action:none}
@@ -207,7 +217,9 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
 .abajo,#hoja .solo{display:none}
 #hoja{width:min(560px,100%);margin:auto auto 0;border-radius:18px 18px 0 0;max-height:85%;overflow:auto;padding:0 18px 18px}
 .hh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 0;z-index:1}.hh h2{font-size:22px}
-#hF .filtros{display:grid;grid-template-columns:1fr 1fr}#hF .filtros select{max-width:none;width:100%;height:50px}#hF #orden{grid-column:1/-1}
+#hF .filtros{display:grid;gap:10px;align-content:start;flex:1}#hF .fh{min-height:52px}
+#hoja.f{height:min(85%,640px)}#hoja.f[open]{display:flex;flex-direction:column}#hF{flex:1;display:flex;flex-direction:column}
+#hF .hb{position:sticky;bottom:-18px;background:#fff;margin:6px -18px -18px;padding:12px 18px 18px;border-top:1px solid var(--line)}
 .hb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:16px}
 #hC{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #hC button{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-weight:600;font-size:14px;line-height:1.2;text-align:center}
@@ -331,6 +343,16 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, 
 const PORT={'Dama':'dama','Dama Plus':'dama-plus','Caballero':'caballero','Caballero Plus':'caballero-plus','Niño':'nino','Niña':'nina'};
 const ORDT=['UNITALLA','S/M','L/XL','M/L','XL/2XL','CH','S','M','L','G','XL','EG','XG','2XL','2EG','3XL','4XL'];
 const fil=$('.filtros');
+/* Cada filtro es un renglón que se abre con sus opciones. Solo uno abierto a la vez. */
+const FIL=[['fTipo','Prenda','Todas'],['fTalla','Talla','Todas'],['fColor','Color','Todos'],['fPrecio','Precio','Cualquiera'],['orden','Ordenar','Destacados']];let fAb='';
+fil.insertAdjacentHTML('beforeend',FIL.map(([i,n])=>`<div class="fg" data-f="${i}"><button type="button" class="fh" aria-expanded="false" aria-controls="o_${i}"><span>${n}</span><em></em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="fops" id="o_${i}" role="group" aria-label="${n}" hidden></div></div>`).join(''));
+function dibujaF(){const tono={};C.prods.forEach(p=>p.col.forEach(c=>tono[c.n]??=c.h));
+  FIL.forEach(([i,n,todo])=>{const s=$('#'+i),g=fil.querySelector(`[data-f=${i}]`),o=$('#o_'+i),ab=fAb===i;
+    g.classList.toggle('puesto',!!s.value);g.querySelector('em').textContent=s.value?s.selectedOptions[0].text:todo;g.querySelector('.fh').setAttribute('aria-expanded',ab);o.hidden=!ab;
+    o.innerHTML=ab?[...s.options].map(x=>`<button type="button" data-v="${esc(x.value)}" aria-pressed="${x.value===s.value}">${i==='fColor'&&x.value?`<i style="background:${fondo(tono[x.value])}"></i>`:''}${esc(x.value?x.text:todo)}</button>`).join(''):''})}
+fil.onclick=e=>{const g=e.target.closest('.fg');if(!g)return;const i=g.dataset.f,b=e.target.closest('[data-v]');
+  if(b){const s=$('#'+i),v=b.dataset.v;s.value=s.value===v?'':v;s.onchange();[...g.querySelectorAll('[data-v]')].find(x=>x.dataset.v===v)?.focus({preventScroll:true});return}
+  if(e.target.closest('.fh')){fAb=fAb===i?'':i;dibujaF();const c=g.closest('.lado,#hoja'),r=c.getBoundingClientRect(),q=g.getBoundingClientRect(),z=chico.matches?66:6,pie=chico.matches?80:0;if(fAb&&(q.bottom>r.bottom-pie||q.top<r.top+z))c.scrollTop+=q.top-r.top-z}};
 let C=RESPALDO, S={}, cat='', tope=24, lista=[];
 let carro=(lee('tr_carro')||[]).filter(i=>i&&i.id&&i.q>0);
 
@@ -378,7 +400,7 @@ function pinta(){
   filtra();$('#titulo').textContent=cat||'Todo el catálogo';$('#cuantos').textContent=lista.length===1?'1 producto':lista.length+' productos';
   $('#grid').innerHTML=lista.slice(0,tope).map(p=>`<article class="p" data-id="${esc(p.id)}">${tarjeta(p)}</article>`).join('')||'<div class="vacio"><h3>No hay productos con esos filtros</h3><p>Quita alguno para ver más.</p><button class="btn" id="limpia">Quitar filtros</button></div>';
   $('#mas').hidden=lista.length<=tope;
-  const nf=['fTipo','fTalla','fColor','fPrecio'].filter(i=>$('#'+i).value).length;$('#nF').textContent=nf;$('#nF').hidden=!nf;$('#nFil').classList.toggle('on',nf>0);$('#nCat').classList.toggle('on',!!cat);$('#lL').hidden=!nf&&!$('#orden').value;fil.querySelectorAll('select').forEach(x=>x.classList.toggle('puesto',!!x.value));
+  const nf=['fTipo','fTalla','fColor','fPrecio'].filter(i=>$('#'+i).value).length;$('#nF').textContent=nf;$('#nF').hidden=!nf;$('#nFil').classList.toggle('on',nf>0);$('#nCat').classList.toggle('on',!!cat);$('#lL').hidden=!nf&&!$('#orden').value;dibujaF();
   $('#lC').innerHTML=`<button data-k="" aria-pressed="${!cat}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>Todo<b>${C.prods.length}</b></button>`+C.cats.map(c=>`<button data-k="${esc(c)}" aria-pressed="${cat===c}">${PORT[c]?`<img ${at('img/portadas/'+PORT[c]+'.webp')} alt="">`:''}${esc(c)}<b>${C.prods.filter(p=>p.c===c).length}</b></button>`).join('');
   $('#hV').textContent=lista.length===1?'Ver 1 producto':`Ver ${lista.length} productos`;
 }
@@ -460,7 +482,7 @@ function formulario(err=''){const d=borr(),t=totales();idPedido=idPedido||(self.
   $('#cu').innerHTML=`<form id="ped" novalidate><fieldset style="margin-top:4px"><legend>¿Cómo lo recibes?</legend><div class="modo"><label class="pago"><input type="radio" name="entrega" value="punto" ${dom?'':'checked'}><span>Punto de entrega<small>Gratis</small></span></label><label class="pago"><input type="radio" name="entrega" value="domicilio" ${dom?'checked':''}><span>A domicilio<small>Cotiza tu envío</small></span></label></div>
   ${dom?`<div class="campos" style="margin-top:14px">${DOM.map(campo).join('')}</div><div class="cotiza"><button type="button" class="btn alt" id="cotizar">Cotizar envío</button><p id="cm" role="status"></p></div>`
   :`<div class="ptos">${ciudades().map(c=>`<h4>${esc(c)}</h4>`+ent().puntos.filter(x=>x.c===c).map(x=>`<label class="pago pto"><input type="radio" name="punto" value="${esc(x.n)}" ${d.punto===x.n?'checked':''}><span>${esc(x.n)}</span><a href="${esc(mapa(x))}" target="_blank" rel="noopener" aria-label="Ver ${esc(x.n)} en el mapa">Ver mapa</a></label>`).join('')).join('')}<p class="err" id="pm" role="alert" style="margin:4px 0"></p></div>`}</fieldset>
-  <div class="campos">${CAMPOS.map(campo).join('')}<label class="t">Horario que prefieres<select id="d_horario" name="horario">${['Mañana (10:00 a 14:00)','Tarde (14:00 a 19:00)'].map(h=>`<option ${d.horario===h?'selected':''}>${h}</option>`).join('')}</select></label></div>
+  <div class="campos">${CAMPOS.map(campo).join('')}</div><fieldset><legend>Horario que prefieres</legend><div class="modo">${['Mañana (10:00 a 14:00)','Tarde (14:00 a 19:00)'].map((h,i)=>`<label class="pago"><input type="radio" name="horario" value="${h}" ${d.horario===h||(!i&&!d.horario)?'checked':''}><span>${h.split(' (')[0]}<small>${h.slice(h.indexOf('(')+1,-1)}</small></span></label>`).join('')}</div></fieldset>
   <input class="sr" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <fieldset><legend>Forma de pago</legend>${C.cfg.pagos.map((p,i)=>`<label class="pago"><input type="radio" name="pago" value="${esc(p)}" ${(d.pago||C.cfg.pagos[0])===p||(!C.cfg.pagos.includes(d.pago)&&!i)?'checked':''}>${esc(p)}</label>`).join('')||'<p>Por ahora no hay formas de pago activas.</p>'}</fieldset>
   <div class="res">${carro.map(i=>{const p=P(i.id);return `<div><span>${i.q} × ${esc(p.n)} (${esc(i.c)}, ${esc(i.s)})</span><span>${$m(p.p*i.q)}</span></div>`}).join('')}<div><span>${dom?'Envío a domicilio':'Punto de entrega'}</span><span id="rE">${txtEnv(t)}</span></div><div class="g"><span>Total</span><span id="rT">${$m(t.total)}</span></div></div></form>`;
@@ -536,7 +558,7 @@ const chico=matchMedia('(max-width:900px)');
 const acomoda=()=>{chico.matches?$('#hF').prepend(fil):$('#lF').prepend(fil);if(!chico.matches&&$('#hoja').open)$('#hoja').close()};
 acomoda();chico.addEventListener('change',acomoda);
 const aLista=()=>$('.cab').scrollIntoView();
-function hoja(f){$('#hT').textContent=f?'Filtros':'Categorías';$('#hF').hidden=!f;$('#hC').hidden=f;
+function hoja(f){$('#hT').textContent=f?'Filtros':'Categorías';$('#hF').hidden=!f;$('#hC').hidden=f;$('#hoja').classList.toggle('f',f);if(f){fAb=fAb||'fTipo';dibujaF()}
   if(!f)$('#hC').innerHTML=`<button class="todo" data-k="" aria-pressed="${!cat}">Todo el catálogo (${C.prods.length})</button>`+C.cats.map(c=>`<button data-k="${esc(c)}" aria-pressed="${cat===c}">${PORT[c]?`<img ${at('img/portadas/'+PORT[c]+'.webp')} alt="">`:''}<span>${esc(c)} (${C.prods.filter(p=>p.c===c).length})</span></button>`).join('');
   $('#hoja').showModal()}
 $('#nIni').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
