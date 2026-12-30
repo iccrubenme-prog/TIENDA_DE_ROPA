@@ -138,7 +138,7 @@ dialog::backdrop{background:#22131acc}
 #caja .in{display:flex;flex-direction:column;height:100%}
 .th{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 22px;background:var(--vino);color:#fff}
 .th{gap:12px;padding-left:18px}.th h2{flex:1;font-size:20px;border-left:1px solid #ffffff59;padding-left:12px}
-.lg{flex:none}.lg svg{display:block;height:36px;width:auto}.th .lg{min-height:46px}.esc .lg{display:none}#pe:empty{margin:0}
+.lg{flex:none}.lg svg{display:block;height:36px;width:auto}.th .lg{min-height:46px}.esc .lg{position:absolute;left:16px;top:16px;background:var(--vino);border-radius:8px;padding:8px 14px;pointer-events:none}.esc .lg svg{height:38px}.esc .pie{top:auto;left:16px;bottom:14px}#pe:empty{margin:0}
 @media(max-width:430px){.th{gap:10px;padding:10px 8px 10px 16px}.th .lg svg{height:32px}.th h2{font-size:18px;padding-left:10px;white-space:nowrap}}@media(max-width:374px){.th .lg svg{height:28px}.th h2{font-size:17px}}.th .x{background:none;color:#fff}
 .cu{flex:1;overflow:auto;padding:14px 22px;position:relative;min-height:0}#caja{overflow:hidden}
 /* pedido por pasos */
@@ -263,7 +263,7 @@ html:has(dialog[open]){overflow:hidden}/* el fondo no se mueve con una ventana a
  dialog::backdrop{background:#22131ab3}
  #zoom,#caja{position:fixed;inset:0;width:auto;height:auto;margin:0;border-radius:0}#zoom::backdrop,#caja::backdrop{background:#fff}
  #zoom .in{display:flex;flex-direction:column;height:100%;overflow:hidden}
- .esc .lg{display:block;position:absolute;left:12px;top:12px;background:var(--vino);border-radius:8px;padding:6px 10px;pointer-events:none}.esc .lg svg{height:28px}.esc .pie{top:auto;bottom:10px}
+ .esc .lg{left:12px;top:12px;padding:6px 10px}.esc .lg svg{height:28px}.esc .pie{left:12px;bottom:10px}
  .gal{flex:1 1 0;min-height:0}.gal .tira{padding:6px 12px;scrollbar-width:none}.gal .tira button{width:42px;height:50px}
  .fic{flex:none;max-height:72%;padding:8px 16px 12px;gap:10px}
  .bc{order:-1;gap:0}.bc h3,.bs h3{display:none}.bs{gap:6px}
