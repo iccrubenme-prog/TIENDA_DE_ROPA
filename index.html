@@ -520,7 +520,7 @@ $('#tot').onclick=e=>{if(e.target.id==='sigue'){paso=1;formulario();$('#cu').scr
 
 /* ---------- pedido ---------- */
 let idPedido='',cot=null,paso=1,fecha='';
-const CAMPOS=[['nombre','Nombre completo','name',1],['tel','WhatsApp (10 dígitos)','tel'],['correo','Correo (opcional)','email'],];
+const CAMPOS=[['nombre','Nombre completo','name',1],['tel','WhatsApp (10 dígitos)','tel',1],['correo','Correo para enviarte tu comprobante (opcional)','email',1]];
 const DOM=[['calle','Calle y número','address-line1',1],['colonia','Colonia','address-level3'],['cp','Código postal','postal-code'],['ref','Referencias (opcional)','off',1]];
 const txtEnv=t=>t.env===null?'Por cotizar':t.env?$m(t.env):'Gratis',txtBtn=t=>paso===1&&t.env===null?'Cotizar envío':paso<3?'Continuar':`Hacer pedido por ${$m(t.total)}`;
 const borr=v=>{try{if(v)sessionStorage.setItem('tr_datos',JSON.stringify(v));else return JSON.parse(sessionStorage.getItem('tr_datos'))||{}}catch(e){return{}}};
@@ -573,14 +573,14 @@ function listo(r,d,ped){
   const txt=`Hola, hice el pedido ${r.folio}:\n`+ped.items.map(i=>`${i.q} x ${i.id} ${P(i.id).n}, ${i.color}, ${i.talla}`).join('\n')+`\nEntrega: ${donde}\nHorario: ${d.horario}\nTotal: ${$m(r.total)}\nPago: ${d.pago}`;
   carro=[];idPedido='';cot=null;cuenta();
   const wa=C.cfg.wa&&!r.prueba?`https://wa.me/${C.cfg.wa}?text=${encodeURIComponent(txt)}`:'';
-  const u={folio:r.folio,total:r.total,pago:d.pago,banco:r.banco,prueba:r.prueba,donde,punto:d.entrega==='punto',horario:d.horario,tel:d.tel,wa,aviso:0,t:Date.now()};
+  const u={folio:r.folio,total:r.total,pago:d.pago,banco:r.banco,prueba:r.prueba,donde,punto:d.entrega==='punto',horario:d.horario,tel:d.tel,correo:r.correo?d.correo:'',wa,aviso:0,t:Date.now()};
   guardaU(u);pintaListo(u)}
 /* El último pedido se guarda mientras la pestaña siga abierta, por si el celular recarga la página al volver de WhatsApp */
 const guardaU=u=>{try{u?sessionStorage.setItem('tr_ultimo',JSON.stringify(u)):sessionStorage.removeItem('tr_ultimo')}catch(e){}};
 let ultimo=null;
 function pintaListo(u){ultimo=u;$('#pasos').innerHTML='';$('#cT').textContent=u.prueba?'Pedido de prueba':'Pedido enviado';
   $('#cu').innerHTML=`<div class="fin env"><div class="palo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7.500"/></svg></div><h3 tabindex="-1" id="fT">${u.prueba?'Así se verá la confirmación':'¡Pedido enviado!'}</h3><p>${u.prueba?'Este pedido no se guardó porque la hoja de Google aún no está conectada.':'Ya lo recibimos, gracias por tu compra.'}</p><p class="fo">${esc(u.folio)}</p><p>Total ${$m(u.total)} · ${esc(u.pago)}</p>${u.banco?`<div class="res" style="text-align:left"><b>Datos para transferir</b><br>${esc(u.banco.banco)}<br>CLABE ${esc(u.banco.clabe)}<br>${esc(u.banco.titular)}<br>Concepto: ${esc(u.folio)}</div>`:''}
-  <ol class="est"><li class="ok"><b>Pedido registrado</b><span>Guarda tu folio.</span></li><li><b>Confirmamos tallas y colores</b><span>Te contactamos al ${esc(u.tel)}.</span></li><li><b>${u.punto?'Entrega en':'Envío a'} ${esc(u.donde)}</b><span>${esc(u.horario)}</span></li></ol></div>`;
+  <ol class="est"><li class="ok"><b>Pedido registrado</b><span style="overflow-wrap:anywhere">${u.correo?`Enviamos tu comprobante a ${esc(u.correo)}.`:'Guarda tu folio.'}</span></li><li><b>Confirmamos tallas y colores</b><span>Te contactamos al ${esc(u.tel)}.</span></li><li><b>${u.punto?'Entrega en':'Envío a'} ${esc(u.donde)}</b><span>${esc(u.horario)}</span></li></ol></div>`;
   $('#tot').innerHTML=!u.wa?'<button class="btn" data-x>Volver a la tienda</button>':(u.aviso?`<div class="hecho" role="status">✓ Pedido enviado</div>`:`<a class="btn" data-wa target="_blank" rel="noopener" href="${esc(u.wa)}">Avisar por WhatsApp (opcional)</a>`)+`<div class="dos ig">${u.aviso?`<a class="btn alt" data-wa target="_blank" rel="noopener" href="${esc(u.wa)}">Abrir WhatsApp</a>`:''}<button class="btn ${u.aviso?'':'alt'}" data-x>Volver a la tienda</button></div>`;$('#cu').scrollTop=0;$('#fT').focus({preventScroll:true})}
 $('#tot').addEventListener('click',e=>{if(!e.target.closest('[data-wa]')||!ultimo||ultimo.aviso)return;setTimeout(()=>{ultimo.aviso=1;guardaU(ultimo);const y=$('#cu').scrollTop;pintaListo(ultimo);$('#cu').scrollTop=y},400)});
 $('#caja').addEventListener('close',()=>{if(ultimo){ultimo=null;guardaU()}});
