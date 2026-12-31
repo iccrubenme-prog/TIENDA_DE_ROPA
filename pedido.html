@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuelga · Mi pedido</title>
+<meta name="description" content="Consulta el estatus de tu pedido en Kuelga con tu folio.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#6e0f33">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi pedido">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2244%22 fill=%22%236E0F33%22/%3E%3Cg transform=%22translate%282 12%29 scale%28.88%29%22%3E%3Cpath fill=%22%23FFC53D%22  d=%22M44 14h12a10 10 0 0 1 10 10v152a10 10 0 0 1-10 10h-12a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M172 32L104 92Q95 100 104 108L172 168%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2213%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M98 100C78 100 84 132 52 132C30 132 16 118 16 100C16 86 25 76 37 73%22/%3E%3Cpath fill=%22%23FFC53D%22  d=%22M161 100a19 19 0 1 0 38 0a19 19 0 1 0 -38 0z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M208.0 100.0L216.0 100.0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M199.8 119.8L205.5 125.5%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M180.0 128.0L180.0 136.0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M160.2 119.8L154.5 125.5%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M152.0 100.0L144.0 100.0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M160.2 80.2L154.5 74.5%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M180.0 72.0L180.0 64.0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFC53D%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M199.8 80.2L205.5 74.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/marca/icono-180.png">
+<link rel="manifest" href="pedido.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--vino:#6e0f33;--rosa:#fbe4ec;--sol:#ffc53d;--ink:#22131a;--sub:#6b5a62;--line:#e7dce1;--ok:#1d6b43;--mal:#a3201d;--t:Gabarito,'Trebuchet MS',sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:#fff;color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul,dl,dd{margin:0;padding:0}h1,h2{font-family:var(--t);font-weight:700;line-height:1.15;text-wrap:balance}ol,ul{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #1f6fd6;outline-offset:2px}.v :focus-visible{outline-color:var(--sol)}
+.w{width:min(960px,100%);margin:0 auto;padding:0 20px}
+.v{background:var(--vino);color:#fff;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}.top .logo{display:block;height:40px;width:auto}
+.top a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;background:var(--vino);color:#fff;font-weight:700;text-decoration:none}.btn.sol{background:var(--sol);color:var(--ink)}.btn.alt{background:var(--rosa);color:var(--vino)}.btn:disabled{opacity:.65;cursor:default}
+.liga{color:var(--vino);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+h1:focus{outline:none!important}
+/* buscar */
+.bus{padding-top:26px;padding-bottom:44px;max-width:520px}.bus h1{font-size:clamp(32px,8vw,44px)}.bus>p{margin:10px 0 22px;color:#ffe9f1}
+.bus label{display:block;font-weight:600;margin-bottom:16px}.bus small{display:block;font-weight:400;font-size:14px;color:#ffe9f1}
+.bus input{display:block;width:100%;min-height:54px;margin-top:6px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:var(--ink);font-size:19px;font-weight:600;letter-spacing:.03em}.bus input::placeholder{color:#8a7a82;font-weight:400}
+.bus .btn{width:100%;margin-top:4px;font-size:17px}
+.err{margin:0 0 14px!important;padding:12px 14px;border-radius:10px;background:#fff;color:var(--mal)!important;font-weight:600}.err:empty{display:none}
+.mis{padding-top:28px;padding-bottom:28px}.mis h2{font-size:22px;margin-bottom:10px}
+.mis li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.mis li button:first-child{flex:1;display:flex;justify-content:space-between;gap:12px;min-height:60px;align-items:center;text-align:left;font-weight:600}.mis li span{color:var(--sub);font-weight:400;font-size:15px}.mis .q{flex:none;width:44px;height:44px;border-radius:50%;color:var(--sub);font-size:17px}.mis .q:hover{background:var(--rosa)}
+/* estatus: la prenda cuelga del tubo y avanza por las cuatro paradas */
+.est{padding-top:14px}.est h1{font-size:clamp(30px,7.6vw,46px)}.est .sub{margin-top:8px;color:#ffe9f1;font-size:17px;max-width:46ch}.est .fol{font-weight:600;color:var(--sol);margin-bottom:4px}
+.tubo{--x:12.5%;position:relative;height:178px;margin:18px 0 0}.tubo::before{content:'';position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:22px;height:8px;background:var(--sol)}
+.per{position:absolute;top:0;left:var(--x);width:112px;margin-left:-56px;transform-origin:50% 24px;animation:corre 1.1s cubic-bezier(.3,.8,.3,1),mece 4.5s 1.1s ease-in-out infinite alternate}
+.per svg{display:block;width:44px;height:50px;margin:0 auto -4px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;position:relative}
+.per div{position:relative;background:#fff;border-radius:12px;padding:5px;box-shadow:0 14px 26px -12px #2a0413}.per img{display:block;width:102px;height:114px;object-fit:cover;object-position:50% 18%;border-radius:8px;background:var(--rosa)}.per b{position:absolute;right:-8px;bottom:-8px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--sol);color:var(--ink);font:700 16px/34px var(--t);text-align:center}
+@keyframes corre{from{left:0;transform:rotate(9deg)}60%{transform:rotate(-6deg)}to{left:var(--x);transform:rotate(1.6deg)}}@keyframes mece{from{transform:rotate(1.6deg)}to{transform:rotate(-1.6deg)}}
+.can .tubo::before{background:#ffffff55}.can .per img{filter:grayscale(1)}
+.pas{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0 26px;text-align:center;font-size:15px;color:#f3c9d8}.pas li{position:relative;padding-top:30px;line-height:1.25}.pas li::before{content:'';position:absolute;z-index:1;top:0;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #d79ab0;background:var(--vino)}
+.pas li+li::after{content:'';position:absolute;top:10px;right:50%;width:100%;height:2px;background:#d79ab0}.pas .ya::before{border-color:var(--sol);background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5 7-8' fill='none' stroke='%2322131a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}.pas li.ya+li.ya::after{background:var(--sol)}.pas .ya{color:#fff}.pas [aria-current]{font-weight:700}
+.cu{display:grid;gap:30px;padding-top:28px;padding-bottom:32px}.cu h2{font-size:22px;margin-bottom:10px}
+.ent{background:var(--sol);border-radius:14px;padding:18px 20px}.ent h2{font-size:26px;margin:0}.ent p{margin-top:4px}.ent .liga{color:var(--ink)}
+.pr li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.pr li:first-child{padding-top:0}.pr img,.pr .sf{display:block;width:72px;height:88px;object-fit:cover;object-position:50% 18%;border-radius:8px;background:var(--rosa)}.pr span{color:var(--sub);display:block}.pr .cb{color:var(--vino);font-weight:600;font-size:15px}
+.tt{margin-top:10px}.tt div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.tt dd{text-align:right}.tt .g{font:700 24px var(--t);padding-top:8px}
+.pg{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--rosa)}.pg.ok{background:#dcefe4;color:var(--ok);font-weight:600}
+.bn{border:1px solid var(--line);border-radius:14px;padding:18px 20px}.bn .d{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.bn .d span{color:var(--sub);font-size:14px}.bn .d b{display:block;color:var(--ink);font-size:17px;overflow-wrap:anywhere}.cop{flex:none;min-height:44px;padding:0 14px;border-radius:8px;background:var(--rosa);color:var(--vino);font-weight:600}
+.ac{display:grid;gap:10px}.ac p{color:var(--sub);font-size:14px;text-align:center}
+.ins{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.ins p{flex:1}.ins .btn{min-height:44px;padding:0 16px}
+#av{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;width:max-content;max-width:calc(100% - 32px)}
+@media(min-width:760px){.cu{grid-template-columns:1fr 1.15fr;gap:32px 48px;align-items:start}.cu>.iz{display:grid;gap:26px}.tubo{height:190px}.pas{font-size:16px}}
+@media(max-width:759px){.cu>.iz{display:contents}.o1{order:1}.o2{order:2}.de{order:3}.o4{order:4}.o5{order:5}}
+@media(prefers-reduced-motion:reduce){.per{animation:none}}
+</style>
+</head>
+<body>
+<header class="v"><div class="w top"><a href="./" aria-label="Kuelga, ir a la tienda"><svg class="logo" viewBox="0 -4 745 213" aria-hidden="true"><path fill="#FFC53D"  d="M44 14h12a10 10 0 0 1 10 10v152a10 10 0 0 1-10 10h-12a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z"/><path fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M172 32L104 92Q95 100 104 108L172 168"/><path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M98 100C78 100 84 132 52 132C30 132 16 118 16 100C16 86 25 76 37 73"/><path fill="#FFC53D"  d="M159 100a19 19 0 1 0 38 0a19 19 0 1 0 -38 0z"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M206.0 100.0L215.0 100.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M197.8 119.8L204.2 126.2"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M178.0 128.0L178.0 137.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M158.2 119.8L151.8 126.2"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M150.0 100.0L141.0 100.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M158.2 80.2L151.8 73.8"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M178.0 72.0L178.0 63.0"/><path fill="none" stroke="#FFC53D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M197.8 80.2L204.2 73.8"/><path fill="#fff"  d="M271.0 176.4Q259.0 176.4 250.4 171.4Q241.8 166.5 237.2 157.4Q232.8 148.3 232.8 136.3V88.0H267.1V131.4Q267.1 139.7 271.3 144.2Q275.5 148.7 283.1 148.7Q289.0 148.7 292.9 146.4Q296.8 144.2 298.8 139.8Q300.9 135.4 300.9 129.2L311.2 134.6Q309.4 148.2 303.5 157.6Q297.7 166.9 289.4 171.7Q281.1 176.4 271.0 176.4ZM306.6 174.0 300.9 138.4V88.0H335.2V143.7L341.1 174.0Z"/><path fill="#fff"  d="M399.3 176.6Q383.4 176.6 371.0 170.9Q358.5 165.2 351.3 154.8Q344.1 144.4 344.1 130.7Q344.1 117.2 351.1 107.0Q358.1 96.8 370.1 91.1Q382.2 85.5 397.2 85.5Q412.9 85.5 424.0 92.0Q435.1 98.5 441.1 110.6Q447.0 122.6 447.0 138.8H372.2V121.8H427.2L417.1 127.5Q416.4 121.1 413.9 116.8Q411.4 112.5 407.3 110.2Q403.2 108.0 397.5 108.0Q391.2 108.0 386.8 110.7Q382.4 113.4 380.0 118.2Q377.7 123.0 377.7 129.2Q377.7 136.8 381.1 142.1Q384.4 147.3 391.4 150.1Q398.2 152.8 408.4 152.8Q418.2 152.8 427.6 150.3Q436.9 147.8 444.8 142.8V162.9Q435.6 169.5 423.6 173.0Q411.6 176.6 399.3 176.6Z"/><path fill="#fff"  d="M455.2 58.5H489.5V174.0H455.2Z"/><path fill="#fff"  d="M575.2 152.2V137.8L576.4 133.9V111.3L575.2 108.2V88.0H609.7V151.1Q609.7 166.8 602.2 178.1Q594.7 189.3 581.1 195.3Q567.6 201.3 549.1 201.3Q537.0 201.3 526.7 198.2Q516.4 195.2 506.1 189.0V163.7Q515.4 170.4 525.8 173.6Q536.2 176.8 546.9 176.8Q560.7 176.8 567.9 171.1Q575.2 165.4 575.2 152.2ZM539.8 164.1Q527.7 164.1 518.1 159.2Q508.6 154.3 503.1 145.5Q497.7 136.7 497.7 124.8Q497.7 113.0 503.1 104.1Q508.6 95.2 518.1 90.4Q527.7 85.5 539.8 85.5Q549.1 85.5 556.6 88.3Q564.1 91.0 570.0 95.7Q575.8 100.4 579.7 105.7Q583.6 111.0 585.6 116.2Q587.7 121.3 587.7 125.2Q587.7 130.5 584.5 137.2Q581.4 143.8 575.3 150.0Q569.2 156.2 560.3 160.1Q551.4 164.1 539.8 164.1ZM551.8 141.2Q559.9 141.2 566.1 137.0Q572.4 132.9 576.4 124.8Q572.2 116.6 566.0 112.5Q559.8 108.5 551.8 108.5Q545.8 108.5 541.4 110.4Q537.0 112.3 534.6 116.0Q532.2 119.7 532.2 124.8Q532.2 129.8 534.5 133.4Q536.8 137.1 541.2 139.1Q545.7 141.2 551.8 141.2Z"/><path fill="#fff"  d="M697.7 174.0 693.6 143.4 697.8 131.1 693.6 119.0 697.7 88.0H733.4L727.7 130.9L733.4 174.0ZM705.3 131.1Q703.5 144.8 697.4 155.0Q691.4 165.3 681.8 170.9Q672.3 176.6 660.0 176.6Q647.6 176.6 638.0 170.9Q628.4 165.2 623.0 154.9Q617.7 144.6 617.7 131.1Q617.7 117.3 623.0 107.0Q628.4 96.8 638.0 91.1Q647.6 85.5 660.0 85.5Q672.3 85.5 681.8 91.1Q691.4 96.6 697.5 106.9Q703.7 117.2 705.3 131.1ZM652.4 131.1Q652.4 136.8 654.7 141.2Q657.0 145.5 661.2 148.1Q665.4 150.6 670.8 150.6Q676.4 150.6 681.5 148.1Q686.6 145.5 690.5 141.2Q694.4 136.8 696.2 131.1Q694.4 125.4 690.5 121.0Q686.6 116.6 681.5 114.0Q676.4 111.5 670.8 111.5Q665.4 111.5 661.2 114.0Q657.0 116.6 654.7 121.0Q652.4 125.4 652.4 131.1Z"/></svg></a><a href="./">Ir a la tienda</a></div></header>
+<main id="m"></main>
+<div id="av" role="status" hidden></div>
+<noscript><p style="padding:20px">Activa JavaScript para ver tu pedido.</p></noscript>
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbwIvPZZbdiaQSbQzbmqYx_HngxH51LOpOBJAKNhCH0utvO_t6HWxbpxQ_wZW-Ot6w/exec';
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),$m=n=>'$'+Math.round(n).toLocaleString('en-US');
+const lee=()=>{try{const L=JSON.parse(localStorage.getItem('tr_pedidos'));return Array.isArray(L)?L.filter(x=>x&&x.f&&x.k):[]}catch(e){return[]}},guarda=L=>{try{localStorage.setItem('tr_pedidos',JSON.stringify(L.slice(0,10)))}catch(e){}};
+let tA;const aviso=t=>{$('#av').textContent=t;$('#av').hidden=false;clearTimeout(tA);tA=setTimeout(()=>$('#av').hidden=true,3500)};
+/* acepta el folio con o sin guiones, en minúsculas o pegado con la liga completa */
+const folio=v=>{const s=String(v).toUpperCase(),x=s.match(/TR-?(\d{6})-?([0-9A-FO]{4})(?![0-9A-Z])/)||s.replace(/[^0-9A-Z]/g,'').match(/^(?:TR)?(\d{6})([0-9A-FO]{4})$/);return x?`TR-${x[1]}-${x[2].replace(/O/g,'0')}`:''};
+const MES={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'junio',jul:'julio',ago:'agosto',sep:'septiembre',oct:'octubre',nov:'noviembre',dic:'diciembre'};
+const talla=t=>t==='UNITALLA'?'unitalla':t==='Por confirmar'?'talla por confirmar':'talla '+t;
+const fechaF=f=>`${+f.slice(7,9)} de ${Object.values(MES)[+f.slice(5,7)-1]||''}`;
+let P=null,ses=0,hora=0;
+async function pide(f,k){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{return await(await fetch(API_URL,{method:'POST',body:JSON.stringify({accion:'estado',folio:f,tel4:k}),signal:c.signal})).json()}catch(e){return{ok:false,red:1,msg:'No hubo conexión. Revisa tu internet e intenta de nuevo.'}}finally{clearTimeout(t)}}
+
+function buscar(f='',msg=''){P=null;ses++;const L=lee();if(location.hash&&!f)history.replaceState(null,'',location.pathname);
+  $('#m').innerHTML=`<section class="v"><form class="w bus" id="b" novalidate><h1>¿Cómo va tu pedido?</h1><p>Escribe tu folio y te decimos en qué paso está.</p>
+  <label>Folio de tu pedido<small>Viene en tu comprobante y empieza con TR.</small><input id="f" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" placeholder="TR-261230-0A1B" value="${esc(f)}"></label>
+  <label>Últimos 4 dígitos de tu WhatsApp<small>Los del número con el que compraste, para cuidar tus datos.</small><input id="k" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"></label>
+  <p class="err" id="e" role="alert">${esc(msg)}</p><button class="btn sol" id="g">Ver mi pedido</button></form></section>
+  ${L.length?`<section class="w mis"><h2>Tus pedidos en este celular</h2><ul>${L.map(x=>`<li><button data-ab="${esc(x.f)}">${esc(x.f)}<span>${/^TR-\d{6}/.test(x.f)?fechaF(x.f):''}</span></button><button class="q" data-qu="${esc(x.f)}" aria-label="Quitar ${esc(x.f)} de este celular">✕</button></li>`).join('')}</ul></section>`:''}`;
+  if(f)$('#k').focus();
+  $('#k').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+  $('#b').onsubmit=async e=>{e.preventDefault();const f=folio($('#f').value),k=$('#k').value,er=t=>$('#e').textContent=t,yo=ses;er('');
+    if(!f){er('Revisa tu folio. Se ve así: TR-261230-0A1B.');$('#f').focus();return}if(k.length!==4){er('Escribe los últimos 4 dígitos de tu WhatsApp.');$('#k').focus();return}
+    const g=$('#g');g.disabled=true;g.textContent='Buscando…';const r=await pide(f,k);if(yo!==ses)return;g.disabled=false;g.textContent='Ver mi pedido';if(!r.ok){er(r.msg||'No se pudo consultar. Intenta de nuevo.');return}
+    guarda([{f,k,t:Date.now()},...lee().filter(x=>x.f!==f)]);pinta(r,1)}}
+
+async function abre(f,callado){const x=lee().find(x=>x.f===f);if(!x)return buscar(f);const yo=callado?ses:++ses;
+  if(!callado)$('#m').innerHTML=`<section class="v"><div class="w est" style="padding-bottom:60px"><p class="fol">${esc(f)}</p><h1 role="status">Buscando tu pedido…</h1></div></section>`;
+  const b=$('#ac');if(b){b.disabled=true;b.textContent='Actualizando…'}
+  const r=await pide(f,x.k);if(yo!==ses)return;
+  if(r.ok)pinta(r,!callado);else if(callado){if(b&&b.isConnected){b.disabled=false;b.textContent='Actualizar'}aviso(r.msg||'No se pudo actualizar.')}
+  else if(r.no){guarda(lee().filter(y=>y.f!==f));buscar(f,r.msg)}
+  else{$('#m').innerHTML=`<section class="v"><div class="w est" style="padding-bottom:36px"><p class="fol">${esc(f)}</p><h1>No pudimos abrir tu pedido</h1><p class="sub">${esc(r.msg||'Intenta de nuevo.')}</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn sol" data-ab="${esc(f)}">Intentar de nuevo</button><button class="btn alt" data-otro>Consultar otro</button></p></div></section>`}}
+
+const PASOS=['Recibido','Confirmado','Listo','Entregado'],NUM={NUEVO:0,CONFIRMADO:1,SURTIDO:2,ENTREGADO:3};
+function pinta(r,nuevo){const c=r.estado==='CANCELADO',n=c?0:NUM[r.estado]??0,antes=P;P=r;hora=Date.now();history.replaceState(null,'','#'+r.folio);
+  const m=r.hor.match(/^(\S+ \d+) ([a-z]{3})(?:, (.+))?$/),dia=m&&MES[m[2]]?`${m[1]} de ${MES[m[2]]}`:r.hor,cuando=m&&m[3]?m[3][0].toUpperCase()+m[3].slice(1):'';
+  const T=c?['Este pedido se canceló',r.wa?'Si tienes dudas o quieres volver a pedir, escríbenos por WhatsApp.':'Puedes volver a pedir cuando quieras en la tienda.']:[
+    [`${r.nombre}, recibimos tu pedido`,'Estamos buscando tus tallas y colores. Te avisamos en cuanto estén confirmados.'],
+    [`${r.nombre}, tu pedido está confirmado`,'Ya confirmamos tus tallas y colores. Lo que sigue es preparar tus prendas.'],
+    [`${r.nombre}, tus prendas están listas`,r.punto?'Ya las tenemos. Nos vemos en tu punto de entrega.':'Ya las tenemos. Lo que sigue es llevarlas a tu domicilio.'],
+    ['¡Disfruta tu ropa, '+r.nombre+'!',`Tu pedido ya se entregó.${r.cambio?` Si algo no te quedó, tienes ${r.cambio} días para cambiarlo, sin uso y con sus etiquetas.`:''}`]][n];
+  const pz=r.prendas.reduce((a,x)=>a+x.q,0),f=(r.prendas.find(x=>x.foto)||{}).foto,src=u=>/^https:/.test(u)?u:encodeURI(u),wa=r.wa?`https://wa.me/${r.wa}?text=${encodeURIComponent('Hola, tengo una duda de mi pedido '+r.folio)}`:'';
+  const d=(t,v,ver)=>`<div class="d"><span>${t}<b>${esc(ver||v)}</b></span><button type="button" class="cop" data-cop="${esc(v)}" aria-label="Copiar ${t}">Copiar</button></div>`;
+  $('#m').innerHTML=`<section class="v ${c?'can':''}"><div class="w est"><p class="fol">${esc(r.folio)}</p><h1 id="h" tabindex="-1">${esc(T[0])}</h1><p class="sub">${esc(T[1])}</p>
+  ${f?`<div class="tubo" style="--x:clamp(58px,${n*25+12.5}%,calc(100% - 58px))" aria-hidden="true"><div class="per" ${nuevo?'':'style="animation:mece 4.5s ease-in-out infinite alternate"'}><svg viewBox="0 0 44 50"><path d="M14 16c0-13 18-12 16 1-1 7-8 6-8 13v3M22 33L4 48M22 33l18 15"/></svg><div><img src="${esc(src(f))}" alt="">${pz>1?`<b>+${pz-1}</b>`:''}</div></div></div>`:''}
+  ${c?'<p style="padding-bottom:28px"></p>':`<ol class="pas" aria-label="Avance de tu pedido">${PASOS.map((x,i)=>`<li class="${i<=n?'ya':''}" ${i===n?'aria-current="step"':''}>${x}</li>`).join('')}</ol>`}</div></section>
+  <div class="w cu"><div class="iz">
+  ${c?'':`<section class="ent o1"><p style="margin:0">${n===3?'Entrega':r.punto?'Te lo entregamos el':'Lo llevamos el'}</p><h2>${esc(dia.charAt(0).toLowerCase()+dia.slice(1))}</h2>${cuando?`<p>${esc(cuando)}</p>`:''}<p><b>${r.punto?'':'A domicilio: '}${esc(r.lugar)}</b></p>${r.punto&&n<3?`<a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.lugar)}">Ver en el mapa</a>`:''}</section>`}
+  ${r.banco?`<section class="bn o2"><h2>Ya puedes transferir</h2><div class="d"><span>Banco<b>${esc(r.banco.banco)}</b></span></div><div class="d"><span>Titular<b>${esc(r.banco.titular)}</b></span></div>${d('CLABE',r.banco.clabe,r.banco.clabe.replace(/^(\d{3})(\d{3})(\d{11})(\d)$/,'$1 $2 $3 $4'))}${d('Concepto',r.folio)}${d('Importe',String(r.total),$m(r.total))}${r.wa?`<a class="liga" style="margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/${esc(r.wa)}?text=${encodeURIComponent('Hola, te mando el comprobante de la transferencia de mi pedido '+r.folio)}">Mandar comprobante por WhatsApp</a>`:''}</section>`:''}
+  <section class="ac o4"><button class="btn" id="ac" data-act>Actualizar</button>${wa?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(wa)}">Tengo una duda</a>`:''}<p>Consultado a las ${new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}</p></section>
+  <section class="ins o5" id="ins" hidden><p id="iT"></p><button class="btn alt" id="iB">Instalar</button></section>
+  <button class="liga o5" data-otro style="justify-self:start">Consultar otro pedido</button></div>
+  <section class="de"><h2>${pz===1?'Tu prenda':`Tus ${pz} prendas`}</h2><ul class="pr">${r.prendas.map(x=>{const [oc,ot]=(x.orig||'').split(' | ');return `<li>${x.foto?`<img src="${esc(src(x.foto))}" alt="" loading="lazy">`:'<i class="sf"></i>'}<div><b>${esc(x.n)}</b><span>${esc(x.color)}, ${esc(talla(x.talla))}</span>${x.q>1?`<span>${x.q} piezas</span>`:''}${x.otra?'<span>Foto de referencia, en otro color</span>':''}${x.orig?`<span class="cb">Pediste ${esc(oc)}, ${esc(talla(ot||''))}</span>`:''}</div><b>${$m(x.importe)}</b></li>`}).join('')}</ul>
+  <dl class="tt"><div><dt>Subtotal</dt><dd>${$m(r.sub)}</dd></div><div><dt>${r.punto?'Punto de entrega':'Envío a domicilio'}</dt><dd>${r.envio?$m(r.envio):'Gratis'}</dd></div><div class="g"><dt>Total</dt><dd>${$m(r.total)}</dd></div></dl>
+  ${c?'':r.pagado?'<p class="pg ok">Tu pago está registrado. Gracias.</p>':`<p class="pg"><b>${esc(r.pago)}.</b> ${r.pago==='Transferencia'?(r.banco?'Los datos de la cuenta están en esta página.':n===0?'Te damos la cuenta aquí cuando confirmemos tus tallas y colores.':'Escríbenos para coordinar tu pago.'):r.pago==='Tarjeta con liga de pago'?'Te mandamos la liga por WhatsApp.':n===3?'':'Pagas cuando te entregamos tus prendas.'}</p>`}</section></div>`;
+  document.querySelectorAll('.pr img,.per img').forEach(i=>i.onerror=()=>{i.removeAttribute('src');i.style.visibility='hidden'});
+  bInst();if(nuevo){scrollTo(0,0);$('#h').focus({preventScroll:true})}else if(antes&&antes.folio===r.folio)aviso(antes.estado===r.estado?'Tu pedido está al día':c?'Tu pedido se canceló':`Tu pedido ahora está: ${PASOS[n].toLowerCase()}`)}
+
+document.addEventListener('click',async e=>{const t=e.target,b=s=>t.closest(s);let x;
+  if(x=b('[data-ab]'))abre(x.dataset.ab);
+  else if(x=b('[data-qu]')){guarda(lee().filter(y=>y.f!==x.dataset.qu));buscar();aviso('Se quitó de este celular. Tu pedido sigue en pie.')}
+  else if(b('[data-otro]')){buscar();scrollTo(0,0)}
+  else if(b('[data-act]')&&P)abre(P.folio,1);
+  else if(x=b('[data-cop]')){let ok=0;try{await navigator.clipboard.writeText(x.dataset.cop);ok=1}catch(_){}x.textContent=ok?'Copiado':'Mantén presionado';setTimeout(()=>x.textContent='Copiar',2000)}
+  else if(b('#iB')&&inst){const i=inst;inst=null;i.prompt();await i.userChoice;bInst()}});
+/* al volver a la app se consulta de nuevo, si ya pasó un minuto */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P&&Date.now()-hora>6e4)abre(P.folio,1)});
+let inst=null;const esApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function bInst(){const s=$('#ins');if(!s)return;s.hidden=esApp()||!(inst||iOS);$('#iT').innerHTML=inst?'<b>Tenla a la mano.</b> Instala Mi pedido en tu celular.':'<b>Tenla a la mano.</b> Toca Compartir y luego «Agregar a inicio».';$('#iB').hidden=!inst}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;bInst()});addEventListener('appinstalled',()=>{inst=null;bInst();aviso('Mi pedido quedó instalada')});
+function inicia(){const f=folio(decodeURIComponent(location.hash.slice(1))),L=lee();f?abre(f):L.length===1?abre(L[0].f):buscar()}
+addEventListener('hashchange',()=>{if(!P||location.hash.slice(1)!==P.folio)inicia()});
+try{inicia()}catch(e){buscar()}
+</script>
+</body>
+</html>
