@@ -81,7 +81,7 @@ const folio=v=>{const s=String(v).toUpperCase(),x=s.match(/TR-?(\d{6})-?([0-9A-F
 const MES={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'junio',jul:'julio',ago:'agosto',sep:'septiembre',oct:'octubre',nov:'noviembre',dic:'diciembre'};
 const talla=t=>t==='UNITALLA'?'unitalla':t==='Por confirmar'?'talla por confirmar':'talla '+t;
 const fechaF=f=>`${+f.slice(7,9)} de ${Object.values(MES)[+f.slice(5,7)-1]||''}`;
-let P=null,ses=0,hora=0;
+let P=null,ses=0,hora=0,toque=Date.now();const hAct=()=>'Consultado a las '+new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
 async function pide(f,k,mas){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{return await(await fetch(API_URL,{method:'POST',body:JSON.stringify({accion:'estado',folio:f,tel4:k,...mas}),signal:c.signal})).json()}catch(e){return{ok:false,red:1,msg:'No hubo conexión. Revisa tu internet e intenta de nuevo.'}}finally{clearTimeout(t)}}
 
 function buscar(f='',msg=''){P=null;ses++;const L=lee();if(location.hash&&!f)history.replaceState(null,'',location.pathname);
@@ -90,19 +90,26 @@ function buscar(f='',msg=''){P=null;ses++;const L=lee();if(location.hash&&!f)his
   <label>Últimos 4 dígitos de tu WhatsApp<small>Los del número con el que compraste, para cuidar tus datos.</small><input id="k" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"></label>
   <p class="err" id="e" role="alert">${esc(msg)}</p><button class="btn sol" id="g">Ver mi pedido</button></form></section>
   ${L.length?`<section class="w mis"><h2>Tus pedidos en este celular</h2><ul>${L.map(x=>`<li><button data-ab="${esc(x.f)}">${esc(x.f)}<span>${/^TR-\d{6}/.test(x.f)?fechaF(x.f):''}</span></button><button class="q" data-qu="${esc(x.f)}" aria-label="Quitar ${esc(x.f)} de este celular">✕</button></li>`).join('')}</ul></section>`:''}`;
-  if(f)$('#k').focus();
+  if(f)$('#k').focus();if(L.length)revisa(L);
   $('#k').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
   $('#b').onsubmit=async e=>{e.preventDefault();const f=folio($('#f').value),k=$('#k').value,er=t=>$('#e').textContent=t,yo=ses;er('');
     if(!f){er('Revisa tu folio. Se ve así: TR-261230-0A1B.');$('#f').focus();return}if(k.length!==4){er('Escribe los últimos 4 dígitos de tu WhatsApp.');$('#k').focus();return}
     const g=$('#g');g.disabled=true;g.textContent='Buscando…';const r=await pide(f,k);if(yo!==ses)return;g.disabled=false;g.textContent='Ver mi pedido';if(!r.ok){er(r.msg||'No se pudo consultar. Intenta de nuevo.');return}
     guarda([{f,k,t:Date.now()},...lee().filter(x=>x.f!==f)]);pinta(r,1)}}
 
+/* un pedido que ya no está en la hoja se borra de este celular, junto con los datos de pago que la tienda guardó de él */
+function olvida(f){guarda(lee().filter(y=>y.f!==f));try{const b=JSON.parse(localStorage.getItem('tr_banco'));if(b&&b.folio===f)localStorage.removeItem('tr_banco');const u=JSON.parse(sessionStorage.getItem('tr_ultimo'));if(u&&u.folio===f)sessionStorage.removeItem('tr_ultimo')}catch(e){}}
+function yaNo(f){olvida(f);if($('#ca').open)$('#ca').close();buscar('',`El pedido ${f} ya no existe, así que lo quitamos de este celular.`);scrollTo(0,0)}
+/* la lista de pedidos guardados se revisa contra la hoja: muestra su estado y quita los eliminados */
+async function revisa(L){const yo=ses;for(const x of L.slice(0,6)){const r=await pide(x.f,x.k);if(yo!==ses)return;const b=document.querySelector(`[data-ab="${CSS.escape(x.f)}"]`);if(r.no){olvida(x.f);if(b)b.closest('li').remove();if(!lee().length&&$('.mis'))$('.mis').remove()}else if(r.ok&&b)b.querySelector('span').textContent=r.estado==='CANCELADO'?'Cancelado':PASOS[NUM[r.estado]??0]}}
+/* callado: 1 = botón Actualizar o al volver a la app; 2 = revisión automática, que no dice nada si no hubo cambios */
 async function abre(f,callado){const x=lee().find(x=>x.f===f);if(!x)return buscar(f);const yo=callado?ses:++ses;
   if(!callado)$('#m').innerHTML=`<section class="v"><div class="w est" style="padding-bottom:60px"><p class="fol">${esc(f)}</p><h1 role="status">Buscando tu pedido…</h1></div></section>`;
-  const b=$('#ac');if(b){b.disabled=true;b.textContent='Actualizando…'}
+  if(callado)hora=Date.now();const b=callado===2?null:$('#ac');if(b){b.disabled=true;b.textContent='Actualizando…'}
   const r=await pide(f,x.k);if(yo!==ses)return;
-  if(r.ok)pinta(r,!callado);else if(callado){if(b&&b.isConnected){b.disabled=false;b.textContent='Actualizar'}aviso(r.msg||'No se pudo actualizar.')}
-  else if(r.no){guarda(lee().filter(y=>y.f!==f));buscar(f,r.msg)}
+  if(r.no)return yaNo(f);
+  if(r.ok&&callado===2&&JSON.stringify(r)===JSON.stringify(P)){$('#hC').textContent=hAct();return}
+  if(r.ok){const y=scrollY;pinta(r,!callado);if(callado)scrollTo({top:y,behavior:'instant'})}else if(callado===2);else if(callado){if(b&&b.isConnected){b.disabled=false;b.textContent='Actualizar'}aviso(r.msg||'No se pudo actualizar.')}
   else{$('#m').innerHTML=`<section class="v"><div class="w est" style="padding-bottom:36px"><p class="fol">${esc(f)}</p><h1>No pudimos abrir tu pedido</h1><p class="sub">${esc(r.msg||'Intenta de nuevo.')}</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn sol" data-ab="${esc(f)}">Intentar de nuevo</button><button class="btn alt" data-otro>Consultar otro</button></p></div></section>`}}
 
 const PASOS=['Recibido','Confirmado','Listo','Entregado'],NUM={NUEVO:0,CONFIRMADO:1,SURTIDO:2,ENTREGADO:3};
@@ -121,7 +128,7 @@ function pinta(r,nuevo){const c=r.estado==='CANCELADO',n=c?0:NUM[r.estado]??0,an
   <div class="w cu"><div class="iz">
   ${c?'':`<section class="ent o1"><p style="margin:0">${n===3?'Entrega':r.punto?'Te lo entregamos el':'Lo llevamos el'}</p><h2>${esc(dia.charAt(0).toLowerCase()+dia.slice(1))}</h2>${cuando?`<p>${esc(cuando)}</p>`:''}<p><b>${r.punto?'':'A domicilio: '}${esc(r.lugar)}</b></p>${r.punto&&n<3?`<a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.lugar)}">Ver en el mapa</a>`:''}</section>`}
   ${r.banco?`<section class="bn o2"><h2>Ya puedes transferir</h2><div class="d"><span>Banco<b>${esc(r.banco.banco)}</b></span></div><div class="d"><span>Titular<b>${esc(r.banco.titular)}</b></span></div>${d('CLABE',r.banco.clabe,r.banco.clabe.replace(/^(\d{3})(\d{3})(\d{11})(\d)$/,'$1 $2 $3 $4'))}${d('Concepto',r.folio)}${d('Importe',String(r.total),$m(r.total))}${r.wa?`<a class="liga" style="margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/${esc(r.wa)}?text=${encodeURIComponent('Hola, te mando el comprobante de la transferencia de mi pedido '+r.folio)}">Mandar comprobante por WhatsApp</a>`:''}</section>`:''}
-  <section class="ac o4"><button class="btn" id="ac" data-act>Actualizar</button>${wa?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(wa)}">Tengo una duda</a>`:''}<p>Consultado a las ${new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}</p></section>
+  <section class="ac o4"><button class="btn" id="ac" data-act>Actualizar</button>${wa?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(wa)}">Tengo una duda</a>`:''}<p id="hC">${hAct()}</p></section>
   <section class="ins o5" id="ins" hidden><p id="iT"></p><button class="btn alt" id="iB">Instalar</button></section>
   <button class="liga o5" data-otro style="justify-self:start">Consultar otro pedido</button>
   ${c||n===3?'':r.cancela?'<section class="cn o5"><button class="liga" data-can>Cancelar pedido</button></section>':wa?`<section class="cn o5"><p>¿Necesitas cancelar? Tu pedido ya está en preparación, así que lo vemos contigo.</p><a class="liga" target="_blank" rel="noopener" href="https://wa.me/${esc(r.wa)}?text=${encodeURIComponent('Hola, quiero cancelar mi pedido '+r.folio)}">Pedir cancelación por WhatsApp</a></section>`:''}</div>
@@ -145,9 +152,12 @@ let mot='';const pintaMot=()=>document.querySelectorAll('[data-mo]').forEach(b=>
 $('#caN').onclick=()=>$('#ca').close();$('#ca').addEventListener('click',e=>{if(e.target===$('#ca')&&!$('#caS').disabled)$('#ca').close()});$('#ca').addEventListener('cancel',e=>{if($('#caS').disabled)e.preventDefault()});
 $('#caS').onclick=async()=>{const f=P&&P.folio,x=lee().find(y=>y.f===f),s=$('#caS');if(!x){$('#ca').close();return buscar(f||'')}s.disabled=$('#caN').disabled=true;s.textContent='Cancelando…';$('#caE').textContent='';
   const yo=++ses,r=await pide(f,x.k,{accion:'cancelar',motivo:mot});s.disabled=$('#caN').disabled=false;s.textContent='Sí, cancelar pedido';if(yo!==ses)return;
-  if(r.ok){$('#ca').close();pinta(r,1);aviso('Tu pedido se canceló')}else if(r.tarde){$('#ca').close();aviso(r.msg);abre(f,1)}else $('#caE').textContent=r.msg||'No se pudo cancelar. Intenta de nuevo.'};
-/* al volver a la app se consulta de nuevo, si ya pasó un minuto */
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P&&Date.now()-hora>6e4)abre(P.folio,1)});
+  if(r.ok){$('#ca').close();pinta(r,1);aviso('Tu pedido se canceló')}else if(r.no)yaNo(f);else if(r.tarde){$('#ca').close();aviso(r.msg);abre(f,1)}else $('#caE').textContent=r.msg||'No se pudo cancelar. Intenta de nuevo.'};
+/* al volver a la app se consulta de nuevo */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;toque=Date.now();if(P&&Date.now()-hora>5e3)abre(P.folio,2)});
+/* con el pedido en pantalla se revisa cada 30 s; se detiene tras 5 minutos sin uso */
+setInterval(()=>{if(P&&!document.hidden&&!$('#ca').open&&Date.now()-toque<3e5&&Date.now()-hora>29e3)abre(P.folio,2)},5e3);
+for(const ev of ['pointerdown','keydown','scroll'])addEventListener(ev,()=>{toque=Date.now()},{passive:true});
 let inst=null;const esApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 function bInst(){const s=$('#ins');if(!s)return;s.hidden=esApp()||!(inst||iOS);$('#iT').innerHTML=inst?'<b>Instala Kuelga.</b> Sigue tu pedido y ve las novedades desde tu celular.':'<b>Lleva Kuelga en tu iPhone.</b> Toca Compartir y luego «Agregar a inicio».';$('#iB').hidden=!inst}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;bInst()});addEventListener('appinstalled',()=>{inst=null;bInst();aviso('Kuelga quedó instalada')});

@@ -620,11 +620,10 @@ function formulario(err=''){const d=borr(),t=totales();idPedido=idPedido||(self.
   ${dom?`<div class="campos" style="margin-top:14px">${DOM.map(campo).join('')}</div><div class="cotiza"><button type="button" class="btn alt" id="cotizar">Cotizar envío</button><p id="cm" role="status"></p></div>`
   :`<div class="ptos"><p class="err" id="pm" role="alert" style="margin:8px 0 0"></p>${ciudades().map(c=>`<h4>${esc(c)}</h4>`+ent().puntos.filter(x=>x.c===c).map(x=>`<label class="pago pto"><input type="radio" name="punto" value="${esc(x.n)}" ${d.punto===x.n?'checked':''}><span>${esc(x.n)}</span><a href="${esc(mapa(x))}" target="_blank" rel="noopener" aria-label="Ver ${esc(x.n)} en el mapa">Ver mapa</a></label>`).join('')).join('')}</div>`}</fieldset>
   <div data-p="2"><fieldset><legend tabindex="-1">Recíbelo el ${sabado().largo}</legend><p class="sel fe">Solo entregamos los sábados. Elige tu horario.</p><div class="modo">${Object.keys(TURNO).map((h,i)=>`<label class="pago"><input type="radio" name="horario" value="${h}" ${d.horario===h||(!i&&!TURNO[d.horario])?'checked':''}><span>${h[0].toUpperCase()+h.slice(1)}<small>${TURNO[h]}</small></span></label>`).join('')}</div></fieldset><fieldset><legend>Tus datos</legend><div class="campos">${CAMPOS.map(campo).join('')}</div></fieldset></div>
-  <input class="sr" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div data-p="3"><fieldset><legend tabindex="-1">Revisa tu entrega</legend><div class="res" id="rD"></div></fieldset><fieldset><legend>Forma de pago</legend>${C.cfg.pagos.map((p,i)=>`<label class="pago"><input type="radio" name="pago" value="${esc(p)}" ${(d.pago||C.cfg.pagos[0])===p||(!C.cfg.pagos.includes(d.pago)&&!i)?'checked':''}><span>${esc(p)}<small>${esc(PAGO[p]||'')}</small></span></label>`).join('')||'<p>Por ahora no hay formas de pago activas.</p>'}</fieldset>
   <div class="res">${carro.map(i=>{const p=P(i.id);return `<div><span>${i.q} × ${esc(p.n)} (${esc(i.c)}, ${esc(i.s==='UNITALLA'?'Unitalla':i.s)})${txtOtro(i)?`<small style="display:block;color:var(--sub)">Si se agota: ${esc(txtOtro(i))}</small>`:''}</span><span>${$m(p.p*i.q)}</span></div>`}).join('')}<div><span>${dom?'Envío a domicilio':'Punto de entrega'}</span><span id="rE">${txtEnv(t)}</span></div><div class="g"><span>Total</span><span id="rT">${$m(t.total)}</span></div></div><div class="res nota"><b>Ten en cuenta:</b> el color o el estampado puede variar según existencias. Si algo cambia, te avisamos antes de entregar.</div></div></form>`;
   $('#tot').innerHTML=`<p class="err" id="pe" role="alert"></p><div class="dos"><button class="btn alt" id="vuelve"></button><button class="btn" id="enviar"></button></div>`;
-  const f=$('#ped');f.oninput=e=>{const l=e.target.closest('.mal');if(l){l.classList.remove('mal');l.querySelector('em').textContent=''}const x=Object.fromEntries(new FormData(f));delete x.web;const v=borr();borr({...v,...x});if(e.target.name==='entrega'){cot=null;formulario();$(`[name=entrega][value=${x.entrega}]`).focus();return}if(e.target.name==='punto')$('#pm').textContent='';if(['calle','colonia','cp'].includes(e.target.name)&&cot){cot=null;refresca()}};if(dom)$('#cotizar').onclick=cotiza;f.onsubmit=e=>{e.preventDefault();avanza()};$('#enviar').onclick=avanza;if(dom&&!cot)paso=1;ver(paso,0);$('#pe').textContent=err}
+  const f=$('#ped');f.oninput=e=>{const l=e.target.closest('.mal');if(l){l.classList.remove('mal');l.querySelector('em').textContent=''}const x=Object.fromEntries(new FormData(f));const v=borr();borr({...v,...x});if(e.target.name==='entrega'){cot=null;formulario();$(`[name=entrega][value=${x.entrega}]`).focus();return}if(e.target.name==='punto')$('#pm').textContent='';if(['calle','colonia','cp'].includes(e.target.name)&&cot){cot=null;refresca()}};if(dom)$('#cotizar').onclick=cotiza;f.onsubmit=e=>{e.preventDefault();avanza()};$('#enviar').onclick=avanza;if(dom&&!cot)paso=1;ver(paso,0);$('#pe').textContent=err}
 function refresca(){const t=totales();$('#rE').textContent=txtEnv(t);$('#rT').textContent=$m(t.total);$('#enviar').textContent=txtBtn(t);const m=$('#cm');if(m){m.className='';m.textContent=t.env===null?'':t.env?`Tu envío cuesta ${$m(t.env)}`:'Tu envío es gratis'}}
 const revisaDom=d=>({calle:d.calle.trim().length<4?'Escribe calle y número':'',colonia:d.colonia.trim().length<3?'Escribe tu colonia':'',cp:!/^\d{5}$/.test(d.cp)?'Son 5 dígitos':''});
 function marca(m){let mal='';for(const k in m){const l=$('#d_'+k).closest('label');l.classList.toggle('mal',!!m[k]);l.querySelector('em').textContent=m[k];if(m[k]&&!mal)mal=k}if(mal)$('#d_'+mal).focus();return mal}
@@ -637,7 +636,7 @@ async function envia(){const f=$('#ped'),d=Object.fromEntries(new FormData(f));d
   const s=sabado();if(s.largo!==fecha){ver(3);$('#pe').textContent=`Tu entrega ahora es el ${s.largo}. Revisa y confirma.`;return}
   d.horario=`${s.corto}, ${d.horario} (${TURNO[d.horario]})`;
   const t=totales(),b=$('#enviar');enviando=1;b.disabled=true;b.textContent='Enviando…';$('#pe').textContent='';
-  const ped={id:idPedido,web:d.web,cliente:d,pago:d.pago,items:carro.map(i=>({id:i.id,color:i.c,talla:i.s,q:i.q,alt:lis(i.a),altT:lis(i.b)})),total:t.total};
+  const ped={id:idPedido,cliente:d,pago:d.pago,items:carro.map(i=>({id:i.id,color:i.c,talla:i.s,q:i.q,alt:lis(i.a),altT:lis(i.b)})),total:t.total};
   let r;
   if(!API_URL)r={ok:true,prueba:1,folio:'PRUEBA',total:t.total};
   else try{r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify(ped)})).json()}catch(e){r={ok:false,msg:'No hubo conexión. Tu carrito sigue guardado; intenta de nuevo.'}}
@@ -659,15 +658,17 @@ let ultimo=null;
 /* Confeti con ganchos, etiquetas y soles. Solo al completar la compra; no estorba los botones y se quita solo.
    Quien tiene desactivadas las animaciones en su celular no lo ve. */
 function fiesta(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const c=document.createElement('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),R=(a,b)=>a+Math.random()*(b-a),fin=3600;
+  const c=document.createElement('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),R=(a,b)=>a+Math.random()*(b-a),fin=7500;
   c.id='fiesta';c.popover='manual';c.setAttribute('aria-hidden','true');c.width=W*k;c.height=H*k;document.body.append(c);try{c.showPopover()}catch(e){c.remove();return}
   const g=new Path2D('M-1-5c0-7 9-6 8 1-.5 3-4 3-4 6v2M3 4L-9 12H15Z'),col=['#ffc53d','#6e0f33','#e77fa6','#f29a2e','#a3174b'],q=$('#caja').getBoundingClientRect(),o=$('.palo').getBoundingClientRect(),ox=o.left+o.width/2,oy=o.top+o.height/2,f=Math.sqrt(H/800),P=[];
   const pon=(n,x0,y0,a0,a1,v0,v1,t)=>{for(let i=0;i<n;i++){const a=R(a0,a1)*Math.PI/180,v=R(v0,v1)*f;P.push({x:x0,y:y0,vx:Math.cos(a)*v,vy:-Math.sin(a)*v,t:t+R(0,130),r:R(0,6.3),vr:R(-5,5),z:R(0,6.3),vz:R(5,12),c:col[i%5],s:R(.85,1.35),f:['p','g','p','e','p','s'][i%6]})}};
-  pon(46,ox,oy,10,170,260,680,120);pon(34,q.left,H*.92,52,82,700,1250,0);pon(34,q.right,H*.92,98,128,700,1250,0);
+  pon(40,ox,oy,10,170,200,520,120);pon(32,q.left,H*.92,52,82,620,1120,0);pon(32,q.right,H*.92,98,128,620,1120,0);
+  /* después de la explosión sigue una lluvia ligera */
+  for(let i=0;i<44;i++)pon(1,R(q.left,q.right),-20,250,290,20,90,900+i*75);P.forEach((p,i)=>{p.c=col[i%5];p.f=['p','g','p','e','p','s'][i%6]});
   let t0=0,ta=0;requestAnimationFrame(function paso(t){if(!t0)t0=ta=t;const e=t-t0,d=Math.min(.04,(t-ta)/1e3);ta=t;
     if(e>fin||!$('#caja').open){c.remove();return}
-    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.globalAlpha=Math.min(1,(fin-e)/700);
-    for(const p of P){if(e<p.t)continue;p.vy+=880*f*d;p.vx*=1-1.1*d;p.vy*=1-.9*d;p.x+=(p.vx+Math.sin(e/260+p.z)*26)*d;p.y+=p.vy*d;p.r+=p.vr*d;p.z+=p.vz*d;if(p.y>H+30)continue;
+    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.globalAlpha=Math.min(1,(fin-e)/1200);
+    for(const p of P){if(e<p.t)continue;p.vy+=(p.vy<0?760:300)*f*d;p.vx*=1-1.1*d;p.vy*=1-(p.vy<0?.9:1.9)*d;p.x+=(p.vx+Math.sin(e/260+p.z)*26)*d;p.y+=p.vy*d;p.r+=p.vr*d;p.z+=p.vz*d;if(p.y>H+30)continue;
       x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(p.s,p.s);x.fillStyle=x.strokeStyle=p.c;
       if(p.f==='p'){x.scale(1,Math.cos(p.z));x.fillRect(-4.5,-6.5,9,13)}
       else if(p.f==='g'){x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(g)}
