@@ -1,0 +1,46 @@
+{
+ "id": "kuelga-tienda",
+ "name": "Kuelga",
+ "short_name": "Kuelga",
+ "description": "Ropa para toda la familia. Compra y sigue tu pedido.",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#6e0f33",
+ "theme_color": "#6e0f33",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Mi pedido",
+   "url": "pedido.html",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png",
+     "purpose": "any"
+    }
+   ]
+  }
+ ]
+}
